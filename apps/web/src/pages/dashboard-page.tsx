@@ -1,11 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import {
-  CheckCircle2,
-  Clock,
   Database,
   FileCode2,
   KeyRound,
-  ListTodo,
   Plus,
   Server,
   ShieldCheck,

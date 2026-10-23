@@ -44,7 +44,7 @@ describe('Headless Direct Login', () => {
       issuer: 'http://localhost:8080/realms/appstart',
       clientId: 'appstart-api',
       clientSecret: 'secret',
-      callbackUrl: 'http://localhost:3100/api/v1/auth/callback',
+      callbackUrl: 'http://localhost:3000/api/v1/auth/callback',
       webBaseUrl: 'http://localhost:5173',
       sessionCookieName: 'appstart_session',
       correlationCookieName: 'appstart_oidc_correlation',

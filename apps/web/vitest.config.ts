@@ -7,6 +7,11 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': resolve(import.meta.dirname, './src'),
+      'schedulesMfe/App': resolve(import.meta.dirname, './src/test-mocks/schedules-mfe.tsx'),
+      'suppliesMfe/App': resolve(import.meta.dirname, './src/test-mocks/supplies-mfe.tsx'),
+      'bpaMfe/App': resolve(import.meta.dirname, './src/test-mocks/bpa-mfe.tsx'),
+      'analyticsMfe/App': resolve(import.meta.dirname, './src/test-mocks/analytics-mfe.tsx'),
+      'recordsMfe/App': resolve(import.meta.dirname, './src/test-mocks/records-mfe.tsx'),
       'tasksMfe/App': resolve(import.meta.dirname, './src/test-mocks/tasks-mfe.tsx'),
     },
   },

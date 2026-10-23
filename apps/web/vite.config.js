@@ -1,0 +1,115 @@
+import { resolve } from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
+import { federation } from '@module-federation/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+export default defineConfig({
+    plugins: [
+        tailwindcss(),
+        react(),
+        federation({
+            name: 'appstartHost',
+            remotes: {
+                schedulesMfe: {
+                    type: 'module',
+                    name: 'schedulesMfe',
+                    entry: 'http://localhost:5174/remoteEntry.js',
+                    entryGlobalName: 'schedulesMfe',
+                    shareScope: 'default',
+                },
+                suppliesMfe: {
+                    type: 'module',
+                    name: 'suppliesMfe',
+                    entry: 'http://localhost:5175/remoteEntry.js',
+                    entryGlobalName: 'suppliesMfe',
+                    shareScope: 'default',
+                },
+                bpaMfe: {
+                    type: 'module',
+                    name: 'bpaMfe',
+                    entry: 'http://localhost:5176/remoteEntry.js',
+                    entryGlobalName: 'bpaMfe',
+                    shareScope: 'default',
+                },
+                analyticsMfe: {
+                    type: 'module',
+                    name: 'analyticsMfe',
+                    entry: 'http://localhost:5177/remoteEntry.js',
+                    entryGlobalName: 'analyticsMfe',
+                    shareScope: 'default',
+                },
+                recordsMfe: {
+                    type: 'module',
+                    name: 'recordsMfe',
+                    entry: 'http://localhost:5178/remoteEntry.js',
+                    entryGlobalName: 'recordsMfe',
+                    shareScope: 'default',
+                },
+                // Exemplo de configuração de um MFE remoto chamado "tasksMfe"
+                tasksMfe: {
+                    type: 'module',
+                    name: 'tasksMfe',
+                    entry: 'http://localhost:5179/remoteEntry.js',
+                    entryGlobalName: 'tasksMfe',
+                    shareScope: 'default',
+                },
+            },
+            shared: {
+                react: { singleton: true },
+                'react-dom': { singleton: true }
+            },
+        }),
+    ],
+    resolve: {
+        alias: {
+            '@': resolve(import.meta.dirname, './src'),
+        },
+    },
+    server: {
+        port: 5173,
+        proxy: {
+            // 1. ESPECÍFICO: Desvia chamadas da rota para o servidor do MFE
+            '/api/v1/schedules': {
+                target: 'http://localhost:5174',
+                changeOrigin: true,
+                secure: false,
+            },
+            '/api/v1/supplies': {
+                target: 'http://localhost:5175',
+                changeOrigin: true,
+                secure: false,
+            },
+            '/api/v1/bpa': {
+                target: 'http://localhost:5176',
+                changeOrigin: true,
+                secure: false,
+            },
+            '/api/v1/analytics': {
+                target: 'http://localhost:5177',
+                changeOrigin: true,
+                secure: false,
+            },
+            '/api/v1/records': {
+                target: 'http://localhost:5178',
+                changeOrigin: true,
+                secure: false,
+            },
+            //Exemplo de proxy para o MFE de tarefas
+            '/api/v1/tasks': {
+                target: 'http://localhost:5179',
+                changeOrigin: true,
+                secure: false,
+            },
+            // 2. GENÉRICO: Mantém todo o restante das requisições (auth, login, etc) na sua API principal
+            '/api': {
+                target: process.env.API_BASE_URL || 'http://localhost:3000',
+                changeOrigin: true,
+                secure: false,
+            },
+            '/health': {
+                target: process.env.API_BASE_URL || 'http://localhost:3000',
+                changeOrigin: true,
+            },
+        },
+    },
+});

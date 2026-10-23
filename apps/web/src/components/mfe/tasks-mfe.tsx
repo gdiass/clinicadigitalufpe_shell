@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react';
 import { ErrorBoundaryMfe } from './error-boundary-mfe'; 
 
-const RemoteTasksApp = lazy(() => 
-  import('tasksMfe/App').then(module => ({ default: module.App }))
+const RemoteApp = lazy(() => 
+  import('tasksMfe/App').then(module => ({ default: module.default }))
 ); 
 
 export function TasksMfe() {
@@ -13,7 +13,7 @@ export function TasksMfe() {
             Carregando tarefas...
           </div>
         }>
-        <RemoteTasksApp />
+        <RemoteApp />
       </Suspense>
     </ErrorBoundaryMfe>
   );

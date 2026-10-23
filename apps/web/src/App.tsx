@@ -12,6 +12,11 @@ import { DashboardPage } from './pages/dashboard-page';
 import { LoginPage } from './pages/login-page';
 import { ProfilePage } from './pages/profile-page';
 import { UsersPage } from './pages/users-page';
+import { SchedulesMfe } from './components/mfe/schedules-mfe';
+import { SuppliesMfe } from './components/mfe/supplies-mfe';
+import { BpaMfe } from './components/mfe/bpa-mfe';
+import { AnalyticsMfe } from './components/mfe/analytics-mfe';
+import { RecordsMfe } from './components/mfe/records-mfe';
 import { TasksMfe } from './components/mfe/tasks-mfe';
 
 const queryClient = new QueryClient({
@@ -56,6 +61,11 @@ export function App() {
                 }
               >
                 <Route path="/" element={<DashboardPage />} />
+                <Route path="/schedules" element={<SchedulesMfe />} />
+                <Route path="/supplies" element={<SuppliesMfe />} />
+                <Route path="/bpa" element={<BpaMfe />} />
+                <Route path="/analytics" element={<AnalyticsMfe />} />
+                <Route path="/records" element={<RecordsMfe />} />
                 <Route path="/tasks" element={<TasksMfe />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route

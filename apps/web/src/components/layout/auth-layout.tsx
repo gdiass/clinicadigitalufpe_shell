@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Archive,
+  ChartNoAxesCombined,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   ExternalLink,
+  FileHeart,
   KeyRound,
   LayoutDashboard,
   ListTodo,
   Menu,
+  Notebook,
   Search,
   Shield,
   User,
@@ -75,7 +80,7 @@ export function AuthLayout() {
       heading: 'Visão Geral',
       items: [
         {
-          label: 'Dashboard',
+          label: 'Início',
           path: '/',
           icon: <LayoutDashboard className="h-4 w-4 shrink-0" />,
           badge: null,
@@ -86,7 +91,38 @@ export function AuthLayout() {
       heading: 'Módulos',
       items: [
         {
-          label: 'Tarefas (CRUD)',
+          label: 'Agenda e fluxo assistencial',
+          path: '/schedules',
+          icon: <Notebook className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
+        {
+          label: 'Estoque e insumos',
+          path: '/supplies',
+          icon: <Archive className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
+        {
+          label: 'Produção e BPA',
+          path: '/bpa',
+          icon: <ClipboardList className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
+        {
+          label: 'Gestão e indicadores',
+          path: '/analytics',
+          icon: <ChartNoAxesCombined className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
+        {
+          label: 'Prontuário',
+          path: '/records',
+          icon: <FileHeart className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
+
+        {
+          label: 'Tarefas (Exemplo)',
           path: '/tasks',
           icon: <ListTodo className="h-4 w-4 shrink-0" />,
           badge: 'Ref',
