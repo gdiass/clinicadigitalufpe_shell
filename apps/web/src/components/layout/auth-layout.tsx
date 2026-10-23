@@ -194,15 +194,15 @@ export function AuthLayout() {
 
       {/* OneUI Sidebar (institutional theme) with Edge Floating Toggle Button */}
       <aside
-        id="sidebar"
-        className={`fixed md:sticky top-0 z-50 h-screen flex flex-col bg-sidebar text-sidebar-fg border-r border-sidebar-line shadow-xl md:shadow-none transition-all duration-300 ease-in-out relative ${
-          isCollapsed ? 'md:w-20' : 'md:w-64'
-        } ${
-          isMobileOpen
-            ? 'translate-x-0 w-72'
-            : '-translate-x-full md:translate-x-0'
-        }`}
-      >
+          id="sidebar"
+          className={`fixed md:sticky top-0 z-50 h-screen flex flex-col bg-sidebar text-sidebar-fg border-r border-sidebar-line shadow-xl md:shadow-none transition-all duration-300 ease-in-out w-72 ${
+            isCollapsed ? 'md:w-20' : 'md:w-64'
+          } ${
+            isMobileOpen
+              ? 'translate-x-0'
+              : '-translate-x-full md:translate-x-0'
+          }`}
+        >
         {/* Floating Toggle Button on the side border (Desktop) */}
         <button
           onClick={toggleSidebar}
