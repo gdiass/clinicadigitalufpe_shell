@@ -17,7 +17,7 @@ import { SuppliesMfe } from './components/mfe/supplies-mfe';
 import { BpaMfe } from './components/mfe/bpa-mfe';
 import { AnalyticsMfe } from './components/mfe/analytics-mfe';
 import { RecordsMfe } from './components/mfe/records-mfe';
-import { TasksMfe } from './components/mfe/tasks-mfe';
+import { DemoMfe } from './components/mfe/demo-mfe';
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -61,12 +61,12 @@ export function App() {
                 }
               >
                 <Route path="/" element={<DashboardPage />} />
-                <Route path="/schedules" element={<SchedulesMfe />} />
-                <Route path="/supplies" element={<SuppliesMfe />} />
-                <Route path="/bpa" element={<BpaMfe />} />
-                <Route path="/analytics" element={<AnalyticsMfe />} />
-                <Route path="/records" element={<RecordsMfe />} />
-                <Route path="/tasks" element={<TasksMfe />} />
+                <Route path="/schedules/*" element={<SchedulesMfe />} />
+                <Route path="/supplies/*" element={<SuppliesMfe />} />
+                <Route path="/bpa/*" element={<BpaMfe />} />
+                <Route path="/analytics/*" element={<AnalyticsMfe />} />
+                <Route path="/records/*" element={<RecordsMfe />} />
+                <Route path="/demo/*" element={<DemoMfe />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route
                   path="/users"

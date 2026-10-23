@@ -69,7 +69,7 @@ export function AuthLayout() {
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/tasks?search=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/demo/tasks?search=${encodeURIComponent(searchQuery.trim())}`);
       setSearchQuery('');
     }
   };
@@ -122,8 +122,8 @@ export function AuthLayout() {
         },
 
         {
-          label: 'Tarefas (Exemplo)',
-          path: '/tasks',
+          label: 'Tarefas (Demo)',
+          path: '/demo',
           icon: <ListTodo className="h-4 w-4 shrink-0" />,
           badge: 'Ref',
         },
@@ -155,8 +155,18 @@ export function AuthLayout() {
   // Dynamic breadcrumb / title
   const getPageContext = () => {
     switch (location.pathname) {
-      case '/tasks':
-        return { title: 'Tarefas', category: 'Módulos' };
+      case '/schedules':
+        return { title: 'Agenda e fluxo assistencial', category: 'Módulos' };
+      case '/supplies':
+        return { title: 'Estoque e insumos', category: 'Módulos' };
+      case '/bpa':
+        return { title: 'Produção e BPA', category: 'Módulos' };
+      case '/analytics':
+        return { title: 'Gestão e indicadores', category: 'Módulos' };
+      case '/records':
+        return { title: 'Prontuário', category: 'Módulos' };
+      case '/demo':
+        return { title: 'Demonstração', category: 'Módulos' };
       case '/users':
         return { title: 'Usuários', category: 'Administração' };
       case '/profile':

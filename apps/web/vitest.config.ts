@@ -12,7 +12,7 @@ export default defineConfig({
       'bpaMfe/App': resolve(import.meta.dirname, './src/test-mocks/bpa-mfe.tsx'),
       'analyticsMfe/App': resolve(import.meta.dirname, './src/test-mocks/analytics-mfe.tsx'),
       'recordsMfe/App': resolve(import.meta.dirname, './src/test-mocks/records-mfe.tsx'),
-      'tasksMfe/App': resolve(import.meta.dirname, './src/test-mocks/tasks-mfe.tsx'),
+      'demoMfe/App': resolve(import.meta.dirname, './src/test-mocks/demo-mfe.tsx'),
     },
   },
   test: {

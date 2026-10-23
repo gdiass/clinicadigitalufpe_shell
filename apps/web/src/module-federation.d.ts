@@ -28,8 +28,8 @@ declare module 'recordsMfe/App' {
   export default RecordsApp;
 }
 
-declare module 'tasksMfe/App' {
+declare module 'demoMfe/App' {
   import type { ComponentType } from 'react';
-  const TasksApp: ComponentType;
-  export default TasksApp;
+  const DemoApp: ComponentType;
+  export default DemoApp;
 }

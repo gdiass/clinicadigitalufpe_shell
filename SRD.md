@@ -559,11 +559,11 @@ erDiagram
 | `GET` | `/api/v1/users/:id` | `ADMIN` | Consultar usuário. |
 | `PATCH` | `/api/v1/users/:id` | `ADMIN` | Atualizar perfil local ou metadados sincronizados. |
 | `PATCH` | `/api/v1/users/:id/status` | `ADMIN` | Ativar ou desativar conta. |
-| `GET` | `/api/v1/tasks` | Autenticado | Listar registros de referência. |
-| `POST` | `/api/v1/tasks` | Autenticado | Criar registro. |
-| `GET` | `/api/v1/tasks/:id` | Autenticado | Consultar registro. |
-| `PATCH` | `/api/v1/tasks/:id` | Autenticado/autorizado | Atualizar registro. |
-| `DELETE` | `/api/v1/tasks/:id` | Autenticado/autorizado | Remover logicamente. |
+| `GET` | `/api/v1/demo/tasks` | Autenticado | Listar registros de referência. |
+| `POST` | `/api/v1/demo/tasks` | Autenticado | Criar registro. |
+| `GET` | `/api/v1/demo/tasks/:id` | Autenticado | Consultar registro. |
+| `PATCH` | `/api/v1/demo/tasks/:id` | Autenticado/autorizado | Atualizar registro. |
+| `DELETE` | `/api/v1/demo/tasks/:id` | Autenticado/autorizado | Remover logicamente. |
 | `GET` | `/health/live` | Público/restrito por infraestrutura | Liveness. |
 | `GET` | `/health/ready` | Público/restrito por infraestrutura | Readiness. |
 

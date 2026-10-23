@@ -290,13 +290,13 @@ describe('Keycloak BFF authentication (e2e)', () => {
     targetAgent: ReturnType<typeof request.agent> = agent,
     identity: FakeIdentity = adminIdentity,
   ): Promise<void> {
-    const start = await targetAgent.get('/api/v1/auth/login').query({ returnTo: '/tasks?filter=open' }).expect(302);
+    const start = await targetAgent.get('/api/v1/auth/login').query({ returnTo: '/demo/tasks?filter=open' }).expect(302);
     const { code, state } = provider.issueCode(start.headers.location, identity);
     const callback = await targetAgent
       .get('/api/v1/auth/callback')
       .query({ code, state })
       .expect(303);
-    expect(callback.headers.location).toBe('http://localhost:5179/tasks?filter=open');
+    expect(callback.headers.location).toBe('http://localhost:5179/demo/tasks?filter=open');
     const sessionCookie = callback.headers['set-cookie'].find((value: string) => value.startsWith('appstart_session='));
     expect(sessionCookie).toContain('HttpOnly');
     expect(sessionCookie).toContain('SameSite=Lax');
