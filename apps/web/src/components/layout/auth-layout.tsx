@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Archive,
   ChartNoAxesCombined,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  ClipboardPlus,
   ExternalLink,
   FileHeart,
   KeyRound,
@@ -24,19 +26,26 @@ import { BrandAssetSlot } from '../brand/brand-asset-slot';
 import { ThemeToggle } from '../ui/theme-toggle';
 import { UserDropdown } from '../ui/user-dropdown';
 
-/**
- * Chave de persistência do estado da sidebar.
- * Mantida com o nome técnico legado para preservar a preferência já salva
- * pelos usuários (não é exibida na interface).
- */
 const SIDEBAR_STORAGE_KEY = 'appstart_sidebar_collapsed';
+
+interface NavigationItem {
+  label: string;
+  path?: string;
+  icon?: ReactNode;
+  badge?: string | number | null;
+  children?: NavigationItem[];
+}
+
+interface NavigationGroup {
+  heading: string;
+  items: NavigationItem[];
+}
 
 export function AuthLayout() {
   const { user, isAdmin, logout, manageAccount } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Desktop sidebar collapsed state with localStorage persistence
   const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
     try {
       return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
@@ -45,15 +54,15 @@ export function AuthLayout() {
     }
   });
 
-  // Mobile drawer open state
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
+    'Fluxo assistencial': true,
+  });
 
-  // Quick search state in topbar
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Close menus on route change
   useEffect(() => {
-setTimeout(() => setIsMobileOpen(false), 0);
+    setTimeout(() => setIsMobileOpen(false), 0);
   }, [location.pathname]);
 
   const toggleSidebar = () => {
@@ -62,10 +71,14 @@ setTimeout(() => setIsMobileOpen(false), 0);
       try {
         localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
       } catch {
-        console.warn("Não foi possível salvar o estado da sidebar no localStorage.");
-}
+        console.warn('Não foi possível salvar o estado da sidebar no localStorage.');
+      }
       return next;
     });
+  };
+
+  const toggleGroup = (label: string) => {
+    setExpandedGroups((prev) => ({ ...prev, [label]: !prev[label] }));
   };
 
   const handleQuickSearch = (e: React.FormEvent) => {
@@ -76,8 +89,7 @@ setTimeout(() => setIsMobileOpen(false), 0);
     }
   };
 
-  // OneUI Exact Navigation Structure with Headings & Links
-  const navigationGroups = [
+  const navigationGroups: NavigationGroup[] = [
     {
       heading: 'Visão Geral',
       items: [
@@ -93,10 +105,41 @@ setTimeout(() => setIsMobileOpen(false), 0);
       heading: 'Módulos',
       items: [
         {
-          label: 'Agenda e fluxo assistencial',
-          path: '/schedules',
+          label: 'Fluxo assistencial',
           icon: <Notebook className="h-4 w-4 shrink-0" />,
           badge: null,
+          children: [
+            {
+              label: 'Agenda',
+              path: '/schedules',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Novo agendamento',
+              path: '/schedules/new',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Confirmações',
+              path: '/schedules/confirmations',
+              icon: null,
+              badge: '2',
+            },
+            {
+              label: 'Pacientes',
+              path: '/schedules/patients',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'E-mails enviados',
+              path: '/schedules/emails',
+              icon: null,
+              badge: null,
+            },
+          ],
         },
         {
           label: 'Estoque e insumos',
@@ -106,9 +149,40 @@ setTimeout(() => setIsMobileOpen(false), 0);
         },
         {
           label: 'Produção e BPA',
-          path: '/bpa',
-          icon: <ClipboardList className="h-4 w-4 shrink-0" />,
+          icon: <ClipboardPlus className="h-4 w-4 shrink-0" />,
           badge: null,
+          children: [
+            {
+              label: 'Dashboard',
+              path: '/bpa/dashboard',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Atendimentos',
+              path: '/bpa/appointments',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Inconsistências',
+              path: '/bpa/inconsistencies',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Procedimentos',
+              path: '/bpa/procedures',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Relatórios',
+              path: '/bpa/reports',
+              icon: null,
+              badge: null,
+            },
+          ],
         },
         {
           label: 'Gestão e indicadores',
@@ -122,7 +196,12 @@ setTimeout(() => setIsMobileOpen(false), 0);
           icon: <FileHeart className="h-4 w-4 shrink-0" />,
           badge: null,
         },
-
+        {
+          label: 'Fichas Clínicas',
+          path: '/templates',
+          icon: <ClipboardList className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
         {
           label: 'Tarefas (Demo)',
           path: '/demo',
@@ -154,7 +233,6 @@ setTimeout(() => setIsMobileOpen(false), 0);
     },
   ];
 
-  // Dynamic breadcrumb / title
   const getPageContext = () => {
     switch (location.pathname) {
       case '/schedules':
@@ -180,13 +258,10 @@ setTimeout(() => setIsMobileOpen(false), 0);
   };
 
   const pageContext = getPageContext();
-
-  // The mobile drawer always has room for the complete brand slot.
   const showCompactBrand = isCollapsed && !isMobileOpen;
 
   return (
     <div className="min-h-screen flex bg-canvas text-body font-sans antialiased">
-      {/* Mobile Drawer Overlay */}
       {isMobileOpen && (
         <div
           className="fixed inset-0 z-50 bg-brand-dark/70 backdrop-blur-xs md:hidden animate-in fade-in duration-150"
@@ -194,32 +269,23 @@ setTimeout(() => setIsMobileOpen(false), 0);
         />
       )}
 
-      {/* OneUI Sidebar (institutional theme) with Edge Floating Toggle Button */}
       <aside
-          id="sidebar"
-          className={`fixed md:sticky top-0 z-50 h-screen flex flex-col bg-sidebar text-sidebar-fg border-r border-sidebar-line shadow-xl md:shadow-none transition-all duration-300 ease-in-out w-72 ${
-            isCollapsed ? 'md:w-20' : 'md:w-64'
-          } ${
-            isMobileOpen
-              ? 'translate-x-0'
-              : '-translate-x-full md:translate-x-0'
-          }`}
-        >
-        {/* Floating Toggle Button on the side border (Desktop) */}
+        id="sidebar"
+        className={`fixed md:sticky top-0 z-50 h-screen flex flex-col bg-sidebar text-sidebar-fg border-r border-sidebar-line shadow-xl md:shadow-none transition-all duration-300 ease-in-out w-72 ${
+          isCollapsed ? 'md:w-20' : 'md:w-64'
+        } ${
+          isMobileOpen
+            ? 'translate-x-0'
+            : '-translate-x-full md:translate-x-0'
+        }`}
+      >
         <button
           onClick={toggleSidebar}
           className="hidden md:flex absolute -right-3 top-6 z-50 h-6 w-6 rounded-full bg-sidebar border border-sidebar-line text-sidebar-muted hover:text-sidebar-fg hover:bg-sidebar-active hover:border-sidebar-active shadow-md items-center justify-center transition-all cursor-pointer hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-          title={isCollapsed ? 'Expandir menu lateral' : 'Recolher menu lateral'}
-          aria-label={isCollapsed ? 'Expandir menu' : 'Recolher menu'}
         >
-          {isCollapsed ? (
-            <ChevronRight className="h-3.5 w-3.5" />
-          ) : (
-            <ChevronLeft className="h-3.5 w-3.5" />
-          )}
+          {isCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
         </button>
 
-        {/* Sidebar Content Header — Clínica Digital UFPE brand slot */}
         <div
           className={`h-18 flex items-center border-b border-sidebar-line shrink-0 transition-all ${
             showCompactBrand ? 'justify-center px-2' : 'justify-between px-4'
@@ -227,8 +293,7 @@ setTimeout(() => setIsMobileOpen(false), 0);
         >
           <Link
             to="/"
-            aria-label="Clínica Digital UFPE — página inicial"
-            className="flex items-center rounded-md text-sidebar-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator"
+            className="flex items-center rounded-md text-sidebar-fg"
           >
             {showCompactBrand ? (
               <BrandAssetSlot variant="compact" />
@@ -237,7 +302,6 @@ setTimeout(() => setIsMobileOpen(false), 0);
             )}
           </Link>
 
-          {/* Mobile Close Button */}
           <button
             onClick={() => setIsMobileOpen(false)}
             className="md:hidden p-1.5 rounded-lg text-sidebar-muted hover:text-sidebar-fg hover:bg-sidebar-hover shrink-0"
@@ -247,11 +311,9 @@ setTimeout(() => setIsMobileOpen(false), 0);
           </button>
         </div>
 
-        {/* Sidebar Navigation (OneUI nav-main) */}
-        <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-3 custom-scrollbar">
+        <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-3 [scrollbar-width:thin] [scrollbar-color:var(--color-sidebar-line,currentColor)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-sidebar-line hover:[&::-webkit-scrollbar-thumb]:bg-sidebar-muted [&::-webkit-scrollbar-thumb]:rounded-full">
           {navigationGroups.map((group, groupIdx) => (
             <div key={groupIdx} className="space-y-1">
-              {/* OneUI nav-main-heading */}
               {!isCollapsed ? (
                 <div className="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-sidebar-muted">
                   {group.heading}
@@ -260,70 +322,157 @@ setTimeout(() => setIsMobileOpen(false), 0);
                 <div className="my-2 border-t border-sidebar-line" />
               )}
 
-              {/* OneUI nav-main-link list */}
-              {group.items.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === '/'}
-                  title={isCollapsed ? item.label : undefined}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator ${
-                      isCollapsed ? 'justify-center h-10 w-10 mx-auto px-0' : 'px-3 py-2'
-                    } ${
-                      isActive
-                        ? 'bg-sidebar-active text-sidebar-fg font-semibold shadow-sm'
-                        : 'text-sidebar-muted hover:text-sidebar-fg hover:bg-sidebar-hover'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      {/* Active indicator (shape cue, not color only) */}
-                      {isActive && !isCollapsed && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute -left-3 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r bg-sidebar-indicator"
-                        />
-                      )}
+              {group.items.map((item: NavigationItem) => {
+                const hasChildren = item.children && item.children.length > 0;
+                const isExpanded = expandedGroups[item.label];
 
-                      {/* nav-main-link-icon */}
-                      <div
-                        className={`${
-                          isActive
-                            ? 'text-sidebar-fg'
-                            : 'text-sidebar-muted group-hover:text-sidebar-fg'
+                if (hasChildren) {
+                  const isParentActive = item.children!.some(
+                    (child: NavigationItem) => child.path && (location.pathname === child.path || location.pathname.startsWith(`${child.path}/`))
+                  );
+
+                  return (
+                    <div key={item.label} className="space-y-1">
+                      <button
+                        onClick={() => {
+                          if (isCollapsed) toggleSidebar();
+                          toggleGroup(item.label);
+                        }}
+                        title={isCollapsed ? item.label : undefined}
+                        className={`w-full flex items-center justify-between rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator ${
+                          isCollapsed ? 'justify-center h-10 w-10 mx-auto px-0' : 'px-3 py-2'
+                        } ${
+                          isParentActive
+                            ? 'bg-sidebar-active text-sidebar-fg font-semibold shadow-sm'
+                            : 'text-sidebar-muted hover:text-sidebar-fg hover:bg-sidebar-hover'
                         }`}
                       >
-                        {item.icon}
-                      </div>
+                        {isParentActive && !isCollapsed && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute -left-3 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r bg-sidebar-indicator"
+                          />
+                        )}
 
-                      {/* nav-main-link-name */}
-                      {!isCollapsed && (
-                        <div className="flex items-center justify-between flex-1 truncate">
-                          <span className="truncate">{item.label}</span>
-                          {item.badge && (
-                            <span
-                              className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider ${
-                                isActive
-                                  ? 'bg-sidebar-fg/20 text-sidebar-fg'
-                                  : 'bg-sidebar-hover text-sidebar-muted border border-sidebar-line'
-                              }`}
+                        <div className="flex items-center gap-3">
+                          <div className={isParentActive ? 'text-sidebar-fg' : 'text-sidebar-muted group-hover:text-sidebar-fg'}>
+                            {item.icon}
+                          </div>
+                          {!isCollapsed && <span className="truncate">{item.label}</span>}
+                        </div>
+                        {!isCollapsed && (
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              isParentActive ? 'text-sidebar-fg' : 'text-sidebar-muted'
+                            } ${isExpanded ? 'rotate-180' : ''}`}
+                          />
+                        )}
+                      </button>
+
+                      {isExpanded && !isCollapsed && (
+                        <div className="ml-1 border-l border-sidebar-line/50 pl-2 space-y-1 mt-1">
+                          {item.children!.map((child: NavigationItem) => (
+                            <NavLink
+                              key={child.path}
+                              to={child.path!}
+                              end
+                              className={({ isActive }) =>
+                                `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator px-3 py-2 ${
+                                  isActive
+                                    ? 'bg-sidebar-active text-sidebar-fg font-semibold shadow-sm'
+                                    : 'text-sidebar-muted hover:text-sidebar-fg hover:bg-sidebar-hover'
+                                }`
+                              }
                             >
-                              {item.badge}
-                            </span>
-                          )}
+                              {({ isActive }) => (
+                                <>
+                                  {isActive && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="absolute -left-[9px] top-1/2 -translate-y-1/2 h-5 w-[2px] bg-sidebar-indicator"
+                                    />
+                                  )}
+                                  <div className={isActive ? 'text-sidebar-fg' : 'text-sidebar-muted group-hover:text-sidebar-fg'}>
+                                    {child.icon}
+                                  </div>
+                                  <div className="flex items-center justify-between flex-1 truncate">
+                                    <span className="truncate">{child.label}</span>
+                                    {child.badge && (
+                                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-sidebar-fg/20 text-sidebar-fg' : 'bg-sidebar-hover text-sidebar-muted'}`}>
+                                        {child.badge}
+                                      </span>
+                                    )}
+                                  </div>
+                                </>
+                              )}
+                            </NavLink>
+                          ))}
                         </div>
                       )}
-                    </>
-                  )}
-                </NavLink>
-              ))}
+                    </div>
+                  );
+                }
+
+                return (
+                  <NavLink
+                    key={item.label}
+                    to={item.path!}
+                    end={item.path === '/'}
+                    title={isCollapsed ? item.label : undefined}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator ${
+                        isCollapsed ? 'justify-center h-10 w-10 mx-auto px-0' : 'px-3 py-2'
+                      } ${
+                        isActive
+                          ? 'bg-sidebar-active text-sidebar-fg font-semibold shadow-sm'
+                          : 'text-sidebar-muted hover:text-sidebar-fg hover:bg-sidebar-hover'
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        {isActive && !isCollapsed && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute -left-3 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r bg-sidebar-indicator"
+                          />
+                        )}
+
+                        <div
+                          className={`${
+                            isActive
+                              ? 'text-sidebar-fg'
+                              : 'text-sidebar-muted group-hover:text-sidebar-fg'
+                          }`}
+                        >
+                          {item.icon}
+                        </div>
+
+                        {!isCollapsed && (
+                          <div className="flex items-center justify-between flex-1 truncate">
+                            <span className="truncate">{item.label}</span>
+                            {item.badge && (
+                              <span
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider ${
+                                  isActive
+                                    ? 'bg-sidebar-fg/20 text-sidebar-fg'
+                                    : 'bg-sidebar-hover text-sidebar-muted border border-sidebar-line'
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </NavLink>
+                );
+              })}
             </div>
           ))}
         </nav>
 
-        {/* Sidebar Bottom Action (OneUI Style) */}
         <div className="p-3 border-t border-sidebar-line shrink-0">
           {!isCollapsed ? (
             <button
@@ -349,15 +498,12 @@ setTimeout(() => setIsMobileOpen(false), 0);
         </div>
       </aside>
 
-      {/* Main Container */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top App Header (OneUI Header Bar) */}
         <header
           id="page-header"
           className="sticky top-0 z-40 h-18 border-b border-line bg-surface/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
-            {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setIsMobileOpen(true)}
               className="md:hidden p-2 rounded-lg text-body hover:bg-surface-muted shrink-0"
@@ -366,7 +512,6 @@ setTimeout(() => setIsMobileOpen(false), 0);
               <Menu className="h-5 w-5" />
             </button>
 
-            {/* Mobile brand: reduced variant, compact on very narrow viewports */}
             <Link
               to="/"
               aria-label="Clínica Digital UFPE — página inicial"
@@ -377,7 +522,6 @@ setTimeout(() => setIsMobileOpen(false), 0);
               <BrandAssetSlot variant="reduced" className="hidden min-[340px]:inline-flex" />
             </Link>
 
-            {/* Breadcrumb Context Navigation */}
             <div className="hidden md:flex items-center gap-2 text-xs text-muted font-medium">
               <span>{pageContext.category}</span>
               <span aria-hidden="true">/</span>
@@ -386,7 +530,6 @@ setTimeout(() => setIsMobileOpen(false), 0);
               </span>
             </div>
 
-            {/* Quick Search Input (OneUI Header Search) */}
             <form
               onSubmit={handleQuickSearch}
               className="hidden lg:flex items-center relative max-w-xs w-full ml-4"
@@ -403,11 +546,9 @@ setTimeout(() => setIsMobileOpen(false), 0);
             </form>
           </div>
 
-          {/* Right Header Controls (OneUI User Dropdown & Theme Toggle) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ThemeToggle />
 
-            {/* Reusable UserDropdown Component */}
             <UserDropdown
               user={user}
               isAdmin={isAdmin}
@@ -417,12 +558,10 @@ setTimeout(() => setIsMobileOpen(false), 0);
           </div>
         </header>
 
-        {/* Page Content */}
         <main id="main-container" className="flex-1 container mx-auto px-4 sm:px-6 py-8 max-w-6xl">
           <Outlet />
         </main>
 
-        {/* Footer — institutional NUTES/UFPE lockup */}
         <footer className="border-t border-line bg-surface/60 py-4 px-4 sm:px-6 text-xs text-muted">
           <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-body">
