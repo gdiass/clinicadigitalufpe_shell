@@ -1,35 +1,29 @@
 declare module 'schedulesMfe/App' {
   import type { ComponentType } from 'react';
-  const SchedulesApp: ComponentType;
-  export default SchedulesApp;
+  export const App: ComponentType<unknown>;
 }
 
 declare module 'suppliesMfe/App' {
   import type { ComponentType } from 'react';
-  const SuppliesApp: ComponentType;
-  export default SuppliesApp;
+  export const App: ComponentType<unknown>;
 }
 
 declare module 'bpaMfe/App' {
   import type { ComponentType } from 'react';
-  const BpaApp: ComponentType;
-  export default BpaApp;
+  export const App: ComponentType<unknown>;
 }
 
 declare module 'analyticsMfe/App' {
   import type { ComponentType } from 'react';
-  const AnalyticsApp: ComponentType;
-  export default AnalyticsApp;
+  export const App: ComponentType<unknown>;
 }
 
 declare module 'recordsMfe/App' {
   import type { ComponentType } from 'react';
-  const RecordsApp: ComponentType;
-  export default RecordsApp;
+  export const App: ComponentType<unknown>;
 }
 
 declare module 'demoMfe/App' {
   import type { ComponentType } from 'react';
-  const DemoApp: ComponentType;
-  export default DemoApp;
+  export const App: ComponentType<unknown>;
 }

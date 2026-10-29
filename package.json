@@ -9,6 +9,9 @@
     "pnpm": ">=9 <10"
   },
   "scripts": {
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
     "postinstall": "pnpm --dir apps/api run prisma:generate",
     "scaffold": "bash ./setup.sh",
     "check:runtime": "node scripts/check-runtime.mjs",
@@ -29,13 +32,13 @@
     "api:generate": "node scripts/generate-api.mjs",
     "api:check": "node scripts/check-api-divergence.mjs",
     "web:dev": "pnpm --dir apps/web dev",
-    "test": "pnpm --dir apps/api test && pnpm --dir apps/web test",
     "docs:check": "node scripts/check-docs-integrity.mjs",
     "check:all": "pnpm test && pnpm --dir apps/web build && pnpm api:check && pnpm docs:check"
   },
   "devDependencies": {
     "@module-federation/vite": "1.23.4",
     "orval": "^8.27.0",
-    "tsx": "^4.23.13"
+    "tsx": "^4.23.13",
+    "turbo": "^2.11.10"
   }
 }
