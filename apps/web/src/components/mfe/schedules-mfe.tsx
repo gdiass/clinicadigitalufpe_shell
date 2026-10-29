@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import { ErrorBoundaryMfe } from './error-boundary-mfe'; 
 
 const RemoteApp = lazy(() => 
-  import('schedulesMfe/App').then((module: any) => ({ default: module.App }))
+  import('schedulesMfe/App').then((module) => ({ default: module.App }))
 ); 
 
 export function SchedulesMfe() {
