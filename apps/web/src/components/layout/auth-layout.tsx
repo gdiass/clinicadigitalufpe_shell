@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  ClipboardPlus,
   Clock,
   ExternalLink,
   FileHeart,
@@ -20,6 +21,7 @@ import {
   Plus,
   Search,
   Shield,
+  TriangleAlert,
   User,
   Users,
   X,
@@ -65,7 +67,7 @@ export function AuthLayout() {
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
-    setIsMobileOpen(false);
+    setTimeout(() => setIsMobileOpen(false), 0);
   }, [location.pathname]);
 
   const toggleSidebar = () => {
@@ -115,31 +117,31 @@ export function AuthLayout() {
             {
               label: 'Agenda',
               path: '/schedules',
-              icon: <Calendar className="h-4 w-4 shrink-0" />,
+              icon: null,
               badge: null,
             },
             {
               label: 'Novo agendamento',
               path: '/schedules/new',
-              icon: <Plus className="h-4 w-4 shrink-0" />,
+              icon: null,
               badge: null,
             },
             {
               label: 'Confirmações',
               path: '/schedules/confirmations',
-              icon: <Clock className="h-4 w-4 shrink-0" />,
+              icon: null,
               badge: '2',
             },
             {
               label: 'Pacientes',
               path: '/schedules/patients',
-              icon: <User className="h-4 w-4 shrink-0" />,
+              icon: null,
               badge: null,
             },
             {
               label: 'E-mails enviados',
               path: '/schedules/emails',
-              icon: <Mail className="h-4 w-4 shrink-0" />,
+              icon: null,
               badge: null,
             },
           ],
@@ -152,9 +154,40 @@ export function AuthLayout() {
         },
         {
           label: 'Produção e BPA',
-          path: '/bpa',
-          icon: <ClipboardList className="h-4 w-4 shrink-0" />,
+          icon: <ClipboardPlus className="h-4 w-4 shrink-0" />,
           badge: null,
+          children: [
+            {
+              label: 'Dashboard',
+              path: '/bpa/dashboard',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Atendimentos',
+              path: '/bpa/appointments',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Inconsistências',
+              path: '/bpa/inconsistencies',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Procedimentos',
+              path: '/bpa/procedures',
+              icon: null,
+              badge: null,
+            },
+            {
+              label: 'Relatórios',
+              path: '/bpa/reports',
+              icon: null,
+              badge: null,
+            },
+          ],
         },
         {
           label: 'Gestão e indicadores',
@@ -166,6 +199,12 @@ export function AuthLayout() {
           label: 'Prontuário',
           path: '/records',
           icon: <FileHeart className="h-4 w-4 shrink-0" />,
+          badge: null,
+        },
+        {
+          label: 'Fichas Clínicas',
+          path: '/templates',
+          icon: <ClipboardList className="h-4 w-4 shrink-0" />,
           badge: null,
         },
         {

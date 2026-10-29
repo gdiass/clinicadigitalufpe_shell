@@ -45,6 +45,13 @@ export default defineConfig({
                     entryGlobalName: 'recordsMfe',
                     shareScope: 'default',
                 },
+                templatesMfe: {
+                    type: 'module',
+                    name: 'templatesMfe',
+                    entry: 'http://localhost:5180/remoteEntry.js',
+                    entryGlobalName: 'templatesMfe',
+                    shareScope: 'default',
+                },
                 // Exemplo de configuração de um MFE remoto chamado "demoMfe"
                 demoMfe: {
                     type: 'module',
@@ -96,6 +103,12 @@ export default defineConfig({
             '/api/v1/records': {
                 target: 'http://localhost:5178',
                 rewrite: (path) => path.replace('/api/v1/records', '/api/v1'),
+                changeOrigin: true,
+                secure: false,
+            },
+            '/api/v1/templates': {
+                target: 'http://localhost:5180',
+                rewrite: (path) => path.replace('/api/v1/templates', '/api/v1'),
                 changeOrigin: true,
                 secure: false,
             },
