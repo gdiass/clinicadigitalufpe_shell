@@ -51,7 +51,7 @@ describe('Headless Direct Login', () => {
       sessionTtlSeconds: 86400,
       correlationTtlMs: 300000,
       cookieSecure: false,
-    };
+    } as unknown as AuthConfig;;
 
     controller = new AuthController(
       authService as AuthService,
