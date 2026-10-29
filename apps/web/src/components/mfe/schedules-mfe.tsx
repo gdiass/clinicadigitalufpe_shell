@@ -9,7 +9,7 @@ export function SchedulesMfe() {
   return (
     <ErrorBoundaryMfe mfeName="Agenda e fluxo assistencial">
       <Suspense fallback={
-          <div className="p-6 text-sm text-slate-500">
+          <div className="p-6 text-sm text-muted">
             Carregando Agenda e fluxo assistencial...
           </div>
         }>

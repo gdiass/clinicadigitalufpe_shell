@@ -9,7 +9,7 @@ export function AnalyticsMfe() {
   return (
     <ErrorBoundaryMfe mfeName="Gestão e indicadores">
       <Suspense fallback={
-          <div className="p-6 text-sm text-slate-500">
+          <div className="p-6 text-sm text-muted">
             Carregando Gestão e indicadores...
           </div>
         }>

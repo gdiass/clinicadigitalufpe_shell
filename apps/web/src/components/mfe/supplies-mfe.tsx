@@ -9,7 +9,7 @@ export function SuppliesMfe() {
   return (
     <ErrorBoundaryMfe mfeName="Estoque e insumos">
       <Suspense fallback={
-          <div className="p-6 text-sm text-slate-500">
+          <div className="p-6 text-sm text-muted">
             Carregando Estoque e insumos...
           </div>
         }>

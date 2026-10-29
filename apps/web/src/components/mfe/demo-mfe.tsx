@@ -9,7 +9,7 @@ export function DemoMfe() {
   return (
     <ErrorBoundaryMfe mfeName="Demo">
       <Suspense fallback={
-          <div className="p-6 text-sm text-slate-500">
+          <div className="p-6 text-sm text-muted">
             Carregando demo...
           </div>
         }>

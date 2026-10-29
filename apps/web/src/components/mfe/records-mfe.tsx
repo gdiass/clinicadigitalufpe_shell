@@ -9,7 +9,7 @@ export function RecordsMfe() {
   return (
     <ErrorBoundaryMfe mfeName="Prontuário Comum, Modelagem Clínica e Processos">
       <Suspense fallback={
-          <div className="p-6 text-sm text-slate-500">
+          <div className="p-6 text-sm text-muted">
             Carregando Prontuário Comum, Modelagem Clínica e Processos...
           </div>
         }>
