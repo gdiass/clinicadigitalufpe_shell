@@ -1,0 +1,59 @@
+name: CI (Pull Requests)
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+
+jobs:
+  validate-and-test:
+    name: Build, Lint & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: appstart_test
+          POSTGRES_USER: appstart
+          POSTGRES_PASSWORD: appstart_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U appstart -d appstart_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://appstart:appstart_ci_password@localhost:5432/appstart_test?schema=public
+
+    steps:
+      - name: Checkout do Código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Habilitar PNPM
+        run: corepack enable
+
+      - name: Instalar Dependências (com cache)
+        run: pnpm install --frozen-lockfile
+
+      - name: Validação de Formatação e Linting
+        run: pnpm turbo run lint
+
+      - name: Validação de Tipagem (TypeScript)
+        run: pnpm turbo run typecheck
+
+      - name: Preparar Banco de Dados (API)
+        run: pnpm --filter api db:migrate
+        env:
+          DATABASE_URL: postgresql://appstart:appstart_ci_password@localhost:5432/appstart_test?schema=public
+
+      - name: Executar Testes
+        run: pnpm turbo run test
