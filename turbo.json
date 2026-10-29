@@ -1,16 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "tasks": {
-    "lint": {
-      "inputs": ["$TURBO_DEFAULT$", ".eslintrc*", "eslint.config*"]
-    },
-    "typecheck": {
-      "inputs": ["$TURBO_DEFAULT$", "tsconfig*.json"]
-    },
+    "lint": {},
+    "typecheck": {},
     "test": {},
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!-next/cache/**", "dist/**"]
+      "outputs": ["dist/**", ".next/**"]
     }
   }
 }

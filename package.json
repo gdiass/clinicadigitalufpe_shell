@@ -9,8 +9,8 @@
     "pnpm": ">=9 <10"
   },
   "scripts": {
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "postinstall": "pnpm --dir apps/api run prisma:generate",
     "scaffold": "bash ./setup.sh",
