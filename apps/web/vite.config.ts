@@ -48,6 +48,13 @@ export default defineConfig({
           entryGlobalName: 'recordsMfe',
           shareScope: 'default',
         },
+        templatesMfe: {
+          type: 'module',
+          name: 'templatesMfe', 
+          entry: 'http://localhost:5180/remoteEntry.js', 
+          entryGlobalName: 'templatesMfe',
+          shareScope: 'default',
+        },
         // Exemplo de configuração de um MFE remoto chamado "demoMfe"
         demoMfe: {
           type: 'module',
