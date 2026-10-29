@@ -53,7 +53,7 @@ export function AuthLayout() {
 
   // Close menus on route change
   useEffect(() => {
-    setIsMobileOpen(false);
+setTimeout(() => setIsMobileOpen(false), 0);
   }, [location.pathname]);
 
   const toggleSidebar = () => {
@@ -61,7 +61,9 @@ export function AuthLayout() {
       const next = !prev;
       try {
         localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
-      } catch (_) {}
+      } catch {
+        console.warn("Não foi possível salvar o estado da sidebar no localStorage.");
+}
       return next;
     });
   };
