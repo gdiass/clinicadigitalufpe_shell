@@ -37,7 +37,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    fetchCurrentUser();
+    const initAuth = async () => {
+      await fetchCurrentUser();
+    };
+    initAuth();
   }, [fetchCurrentUser]);
 
   const login = useCallback(async (credentials: LoginRequestDto): Promise<SafeUserProfileDto> => {
@@ -49,9 +52,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return loggedUser;
       }
       throw new Error('Formato de resposta inesperado.');
-    } catch (err: any) {
-      const detail = err?.detail || err?.message;
-      throw new Error(detail || 'Não foi possível autenticar com as credenciais informadas.');
+    } catch (err) {
+      const errorObj = err as { detail?: string; message?: string } | null;
+      const detail = errorObj?.detail || errorObj?.message;
+      throw new Error(detail || 'Não foi possível autenticar com as credenciais informadas.', { 
+        cause: err 
+      });
     }
   }, []);
 
@@ -102,6 +108,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
   if (!context) {
