@@ -9,7 +9,7 @@
     "test:watch": "vitest",
     "test:e2e": "vitest run --config vitest.e2e.config.mts",
     "prisma:generate": "prisma generate --schema prisma/schema.prisma",
-    "lint": "eslint .",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
