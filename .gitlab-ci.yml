@@ -1,7 +1,7 @@
 default:
   image: node:24-alpine
   before_script:
-    - apk add --no-co-cache openssl
+    - apk add --no-cache openssl
     - corepack enable
     - corepack prepare pnpm@latest --activate
     - pnpm config set store-dir .pnpm-store
