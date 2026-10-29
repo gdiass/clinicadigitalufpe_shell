@@ -9,7 +9,7 @@
     "test:watch": "vitest",
     "test:e2e": "vitest run --config vitest.e2e.config.mts",
     "prisma:generate": "prisma generate --schema prisma/schema.prisma",
-    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint .",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -28,6 +28,7 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@nestjs/cli": "^11.0.21",
     "@nestjs/testing": "^11.1.24",
     "@types/express": "^5.0.6",
@@ -40,6 +41,7 @@
     "supertest": "^7.1.4",
     "tsx": "^4.23.13",
     "typescript": "^5.8.3",
+    "typescript-eslint": "^8.72.1",
     "vitest": "^4.1.8"
   }
 }
