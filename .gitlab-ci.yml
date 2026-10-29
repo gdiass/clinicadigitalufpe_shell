@@ -30,9 +30,10 @@ validate-and-test:
 
   script:
     - pnpm install --frozen-lockfile
-    - pnpm exec turbo run lint typecheck
-    - pnpm --filter api db:migrate
-    - pnpm exec turbo run test
+    - pnpm run lint
+    - pnpm run typecheck
+    - pnpm db:migrate
+    - pnpm run test
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
