@@ -1,5 +1,5 @@
 default:
-  image: node:20-alpine
+  image: node:24-alpine
   before_script:
     - corepack enable
     - corepack prepare pnpm@latest --activate
@@ -30,10 +30,9 @@ validate-and-test:
 
   script:
     - pnpm install --frozen-lockfile
-    - pnpm run lint
-    - pnpm run typecheck
+    - pnpm exec turbo run lint typecheck
     - pnpm --filter api db:migrate
-    - pnpm run test
+    - pnpm exec turbo run test
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
