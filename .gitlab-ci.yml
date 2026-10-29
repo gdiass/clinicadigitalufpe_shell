@@ -30,10 +30,10 @@ validate-and-test:
 
   script:
     - pnpm install --frozen-lockfile
-    # Usamos pnpm dlx ou pnpm exec turbo para rodar a CLI local do Turbo
-    - pnpm exec turbo run lint typecheck
+    - pnpm run lint
+    - pnpm run typecheck
     - pnpm --filter api db:migrate
-    - pnpm exec turbo run test
+    - pnpm run test
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
