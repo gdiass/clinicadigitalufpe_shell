@@ -1,6 +1,8 @@
 # Guia de Operações, Observabilidade e Troubleshooting
 
-Este documento descreve os mecanismos de saúde, correlação, logs e resolução de problemas da API do **AppStart**.
+Este documento descreve os mecanismos de saúde, correlação, logs e resolução de
+problemas da API do **Shell**. Cada MFE deve oferecer verificações equivalentes
+para que possa ser operado isoladamente.
 
 ---
 

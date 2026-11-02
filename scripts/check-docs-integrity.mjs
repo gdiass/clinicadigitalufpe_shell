@@ -14,6 +14,7 @@ const requiredDocs = [
   'docs/glossary-and-concepts.md',
   'docs/reference-module-guidance.md',
   'docs/observability-and-troubleshooting.md',
+  'docs/module-catalog.md',
 ];
 
 const requiredAdrs = [
@@ -23,6 +24,7 @@ const requiredAdrs = [
   'docs/decisions/ADR-004-tanstack-query-and-zod-forms.md',
   'docs/decisions/ADR-005-soft-delete-and-ownership-policies.md',
   'docs/decisions/ADR-006-monorepo-pnpm-and-tooling.md',
+  'docs/decisions/ADR-007-independent-mfe-modules.md',
 ];
 
 const errors = [];

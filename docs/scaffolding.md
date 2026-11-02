@@ -1,6 +1,7 @@
-# Scaffolding guiado do AppStart
+# Scaffolding guiado do Shell e dos MFEs
 
-O AppStart fornece um fluxo oficial para criar projetos derivados a partir do template sem editar manualmente arquivos estruturais.
+O Shell fornece um fluxo oficial para criar projetos derivados e MFEs a partir
+da base sem editar manualmente arquivos estruturais.
 
 ## Objetivo pedagógico
 

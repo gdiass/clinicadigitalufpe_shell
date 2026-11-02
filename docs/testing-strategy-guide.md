@@ -1,6 +1,8 @@
-# Estratégia e Guia de Testes do AppStart
+# Estratégia e Guia de Testes do Shell e dos MFEs
 
-O **AppStart** adota uma estratégia de testes em pirâmide para garantir estabilidade, segurança e facilidade de depuração para alunos e mantenedores.
+O **Shell** e cada MFE adotam uma estratégia de testes em pirâmide para garantir
+estabilidade, segurança e facilidade de depuração para alunos, times e
+mantenedores.
 
 ---
 

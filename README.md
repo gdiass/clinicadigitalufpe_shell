@@ -1,6 +1,10 @@
-# AppStart
+# Clínica Digital UFPE Shell
 
-Template pedagógico **high-opinionated** full stack para ensino e construção de aplicações web modernas com **NestJS**, **React**, **PostgreSQL (Prisma ORM)** e autenticação federada **Keycloak (OIDC)** via **Backend for Frontend (BFF)**.
+Shell da Clínica Digital UFPE e base pedagógica **high-opinionated** para
+construção de aplicações web modernas com **NestJS**, **React**, **PostgreSQL
+(Prisma ORM)** e autenticação federada **Keycloak (OIDC)** via **Backend for
+Frontend (BFF)**. Os domínios funcionais são entregues como MFEs independentes;
+consulte o [catálogo de módulos](docs/module-catalog.md).
 
 ---
 
@@ -82,19 +86,25 @@ Browser (React SPA) <--- Cookies HttpOnly ---> NestJS API (BFF) <--- OIDC PKCE -
                                         (Perfis, Sessões)
 ```
 
+O Shell compõe os MFEs de Agenda, Estoque, Produção e BPA, Gestão e indicadores,
+Prontuário, Fichas Clínicas e o módulo de referência Tarefas. Cada MFE possui
+processos e banco próprios no desenvolvimento local. A decisão está registrada
+no [ADR-007](docs/decisions/ADR-007-independent-mfe-modules.md).
+
 ---
 
 ## Documentação Técnica e Decisões (ADRs)
 
 | Documento | Descrição |
 | :--- | :--- |
-| [docs/architecture-overview.md](file:///home/filipe/Documentos/Projetos/scaffolder/docs/architecture-overview.md) | Visão geral da arquitetura, topologia, diagramas Mermaid e catálogo de rotas |
-| [docs/feature-development-guide.md](file:///home/filipe/Documentos/Projetos/scaffolder/docs/feature-development-guide.md) | Guia prático passo a passo para criar novas funcionalidades |
-| [docs/testing-strategy-guide.md](file:///home/filipe/Documentos/Projetos/scaffolder/docs/testing-strategy-guide.md) | Pirâmide de testes, comandos, escopos e exemplos |
-| [docs/educator-guide.md](file:///home/filipe/Documentos/Projetos/scaffolder/docs/educator-guide.md) | Manual para professores, preparação de turmas e exercícios práticos |
-| [docs/observability-and-troubleshooting.md](file:///home/filipe/Documentos/Projetos/scaffolder/docs/observability-and-troubleshooting.md) | Logs estruturados, correlação `requestId` e health checks |
-| [docs/glossary-and-concepts.md](file:///home/filipe/Documentos/Projetos/scaffolder/docs/glossary-and-concepts.md) | Glossário com explicações didáticas sobre BFF, OIDC, PKCE, CSRF e Soft Delete |
-| [docs/decisions/](file:///home/filipe/Documentos/Projetos/scaffolder/docs/decisions/) | Registros de Decisão de Arquitetura (ADR-001 a ADR-006) |
+| [docs/architecture-overview.md](docs/architecture-overview.md) | Visão geral da arquitetura, topologia, diagramas Mermaid e catálogo de rotas |
+| [docs/module-catalog.md](docs/module-catalog.md) | Módulos, repositórios e portas locais |
+| [docs/feature-development-guide.md](docs/feature-development-guide.md) | Guia prático para criar funcionalidades em um MFE |
+| [docs/testing-strategy-guide.md](docs/testing-strategy-guide.md) | Pirâmide de testes, comandos, escopos e exemplos |
+| [docs/educator-guide.md](docs/educator-guide.md) | Manual para professores, preparação de turmas e exercícios práticos |
+| [docs/observability-and-troubleshooting.md](docs/observability-and-troubleshooting.md) | Logs estruturados, correlação `requestId` e health checks |
+| [docs/glossary-and-concepts.md](docs/glossary-and-concepts.md) | Glossário de conceitos da plataforma e dos MFEs |
+| [docs/decisions/](docs/decisions/) | Registros de Decisão de Arquitetura (ADR-001 a ADR-007) |
 
 ---
 

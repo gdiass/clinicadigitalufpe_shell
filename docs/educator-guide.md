@@ -1,12 +1,15 @@
 # Guia do Educador (Docentes e Monitores)
 
-O **AppStart** foi desenvolvido especificamente para apoiar cursos, disciplinas e workshops de desenvolvimento de software full stack moderno. Este guia orienta professores e monitores sobre como preparar turmas, avaliar projetos e propor atividades práticas.
+O **Shell** foi desenvolvido especificamente para apoiar cursos, disciplinas e
+workshops de desenvolvimento de software full stack moderno. Este guia orienta
+professores e monitores sobre como preparar turmas, avaliar projetos e propor
+atividades práticas.
 
 ---
 
 ## 👨‍🏫 1. Objetivos Pedagógicos do Template
 
-Ao utilizar o AppStart, os alunos aprendem:
+Ao utilizar o Shell e seus MFEs, os alunos aprendem:
 1. **Arquitetura em Camadas e Separação de Responsabilidades:** Compreensão do papel de cada camada (Banco -> ORM -> Service -> Controller -> Contrato -> Cliente Gerado -> UI React).
 2. **Segurança de Identidade Moderna:** Uso do padrão BFF com Keycloak OIDC sem vazamento de tokens para a camada de visualização.
 3. **Tipagem Estrita Ponta a Ponta:** Eliminação de erros de contrato através de DTOs e geração estática OpenAPI + Orval.

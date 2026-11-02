@@ -1,4 +1,4 @@
-# Guia do docente para o AppStart
+# Guia do docente para a Clínica Digital UFPE
 
 ## Objetivo
 
@@ -6,7 +6,7 @@ Permitir que docentes e monitores preparem rapidamente projetos derivados para e
 
 ## Diretriz central
 
-O AppStart é **high-opinionated**. Isso significa que a equipe docente decide previamente:
+O Shell é **high-opinionated**. Isso significa que a equipe docente decide previamente:
 - banco;
 - autenticação;
 - organização estrutural;
