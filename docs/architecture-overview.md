@@ -1,6 +1,36 @@
-# Visão Geral da Arquitetura do AppStart
+# Visão Geral da Arquitetura da Clínica Digital UFPE
 
-O **AppStart** é um template pedagógico de arquitetura de software full stack projetado para ensinar padrões profissionais de engenharia de software, segurança de identidade (OIDC/Keycloak), tipagem ponta a ponta e separação de responsabilidades.
+O **Shell** da Clínica Digital UFPE é a aplicação hospedeira e a base
+pedagógica da plataforma. Ele ensina padrões profissionais de engenharia de
+software, segurança de identidade (OIDC/Keycloak), tipagem ponta a ponta e
+separação de responsabilidades. Os domínios funcionais são MFEs independentes;
+consulte o [catálogo de módulos](module-catalog.md) e o
+[ADR-007](decisions/ADR-007-independent-mfe-modules.md).
+
+## 0. Topologia do Shell e dos MFEs
+
+```mermaid
+flowchart LR
+    Browser["Navegador"]
+    Shell["Shell\n5173 / API 3000"]
+    Agenda["Agenda\n5174 / API 3001"]
+    Estoque["Estoque\n5175 / API 3002"]
+    BPA["Produção e BPA\n5176 / API 3003"]
+    Indicadores["Gestão e indicadores\n5177 / API 3004"]
+    Prontuario["Prontuário\n5178 / API 3005"]
+    Formularios["Fichas Clínicas\n5180 / API 3010"]
+
+    Browser --> Shell
+    Shell --> Agenda
+    Shell --> Estoque
+    Shell --> BPA
+    Shell --> Indicadores
+    Shell --> Prontuario
+    Shell --> Formularios
+```
+
+Cada MFE é desenvolvido e testado isoladamente. O Shell compõe a experiência,
+mas não replica as regras de negócio dos módulos.
 
 ---
 
@@ -20,7 +50,7 @@ flowchart TD
 
     subgraph Infraestrutura["Infraestrutura de Dados & Identidade"]
         PG[("PostgreSQL\n(Perfis, Sessões, Tasks)")]
-        KC["Keycloak IdP\n(Realm AppStart / OIDC)"]
+        KC["Keycloak IdP\n(Realm Clínica Digital / OIDC)"]
     end
 
     SPA <-->|"Cookies HttpOnly\n(appstart_session)"| BackendBFF

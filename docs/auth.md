@@ -4,7 +4,7 @@ Este documento descreve a arquitetura de identidade implementada e sua evoluçã
 
 ## Princípio
 
-O AppStart adota:
+O Shell adota:
 - **Keycloak** como provedor de identidade;
 - **NestJS** como camada mediadora do login;
 - **sessão local por cookie `HttpOnly`** para simplificar o frontend;
@@ -16,7 +16,7 @@ O aluno não deve precisar entender OIDC em profundidade para começar a impleme
 
 ```text
 1. Browser acessa rota protegida
-2. AppStart inicia login
+2. Shell inicia login
 3. Keycloak autentica o usuário
 4. Keycloak redireciona para callback da aplicação
 5. Backend valida callback e troca code por tokens
@@ -33,7 +33,7 @@ Porque isso expõe cedo demais conceitos como:
 - storage e renovação de token;
 - diferenças entre access token e id token.
 
-O modelo alvo do AppStart é **BFF-first**.
+O modelo alvo do Shell é **BFF-first**.
 
 ## O que o Keycloak deve fornecer
 
