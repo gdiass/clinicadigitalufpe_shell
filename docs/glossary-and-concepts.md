@@ -1,6 +1,8 @@
 # Glossário e Conceitos Fundamentais
 
-Este documento serve como material de consulta e apoio pedagógico para alunos e desenvolvedores entenderem os principais conceitos técnicos utilizados no **AppStart**.
+Este documento serve como material de consulta e apoio pedagógico para alunos e
+desenvolvedores entenderem os principais conceitos técnicos utilizados no
+**Shell** e nos MFEs.
 
 ---
 
@@ -15,7 +17,7 @@ Um padrão de arquitetura em que o backend atua como um mediador seguro para o f
 Mecanismo de segurança para fluxos de autorização OIDC/OAuth que previne ataques de interceptação de código de autorização através da geração dinâmica de um *code_verifier* e *code_challenge*.
 
 ### 4. CSRF (Cross-Site Request Forgery)
-Tipo de ataque no qual um site malicioso induz o navegador do usuário a executar ações indesejadas em uma aplicação web na qual o usuário está atualmente autenticado. No AppStart, a proteção é garantida por cookies `SameSite=Lax` e pelo `CsrfGuard` em todas as mutações (`POST`, `PUT`, `PATCH`, `DELETE`).
+Tipo de ataque no qual um site malicioso induz o navegador do usuário a executar ações indesejadas em uma aplicação web na qual o usuário está atualmente autenticado. No Shell, a proteção é garantida por cookies `SameSite=Lax` e pelo `CsrfGuard` em todas as mutações (`POST`, `PUT`, `PATCH`, `DELETE`).
 
 ### 5. RFC 7807 (Problem Details for HTTP APIs)
 Padrão internacional da IETF que define um formato JSON legível por humanos e estruturado para transportar detalhes de erros em respostas HTTP (contendo campos como `type`, `title`, `status`, `detail` e `instance`).
@@ -29,5 +31,15 @@ Padrão de autorização onde cada registro pertence a um usuário específico (
 ### 8. TanStack React Query (Server State Management)
 Biblioteca para React que automatiza o carregamento, cache, sincronização em segundo plano e invalidação de dados remotos vindos de APIs REST, eliminando a necessidade de gerenciar manualmente estados booleanos como `loading`, `error` e dados em `useEffect`.
 
-### 9. Schemas Zod & Type Inference
+### 9. Micro Frontend (MFE)
+Aplicação frontend independente que implementa um domínio funcional e pode ser
+composta pelo Shell. No projeto, o MFE mantém seu ciclo de desenvolvimento,
+API, banco e validações sem depender da implementação interna de outro módulo.
+
+### 10. Shell
+Aplicação hospedeira que fornece a experiência integrada, navegação e
+integrações transversais da plataforma. O Shell compõe MFEs, mas não deve
+duplicar suas regras de negócio.
+
+### 11. Schemas Zod & Type Inference
 Ferramenta de validação declarativa de schemas TypeScript que permite validar entradas do usuário em tempo de execução e inferir automaticamente os tipos TypeScript correspondentes com `z.infer<typeof schema>`.

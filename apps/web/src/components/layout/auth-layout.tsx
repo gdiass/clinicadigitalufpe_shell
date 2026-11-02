@@ -1,4 +1,4 @@
-import { useEffect, useState, ReactNode } from 'react';
+import { useEffect, useState, useMemo, ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Archive,
@@ -15,7 +15,6 @@ import {
   ListTodo,
   Menu,
   Notebook,
-  Search,
   Shield,
   User,
   Users,
@@ -31,6 +30,7 @@ const SIDEBAR_STORAGE_KEY = 'appstart_sidebar_collapsed';
 interface NavigationItem {
   label: string;
   path?: string;
+  rootPath?: string;
   icon?: ReactNode;
   badge?: string | number | null;
   children?: NavigationItem[];
@@ -48,22 +48,234 @@ export function AuthLayout() {
 
   const [isCollapsed, setIsCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+      const saved = localStorage.getItem(SIDEBAR_STORAGE_KEY);
+      return saved !== null ? saved === 'true' : true;
     } catch {
-      return false;
+      return true;
     }
   });
 
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    'Fluxo assistencial': true,
-  });
-
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+
+  const navigationGroups: NavigationGroup[] = useMemo(
+    () => [
+      {
+        heading: 'Visão Geral',
+        items: [
+          {
+            label: 'Início',
+            path: '/',
+            icon: <LayoutDashboard className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+        ],
+      },
+      {
+        heading: 'Módulos',
+        items: [
+          {
+            label: 'Fluxo assistencial',
+            rootPath: '/schedules',
+            icon: <Notebook className="h-4 w-4 shrink-0" />,
+            badge: null,
+            children: [
+              {
+                label: 'Agenda',
+                path: '/schedules/home',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Novo agendamento',
+                path: '/schedules/new',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Confirmações',
+                path: '/schedules/confirmations',
+                icon: null,
+                badge: '2',
+              },
+              {
+                label: 'Pacientes',
+                path: '/schedules/patients',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'E-mails enviados',
+                path: '/schedules/emails',
+                icon: null,
+                badge: null,
+              },
+            ],
+          },
+          {
+            label: 'Estoque e insumos',
+            path: '/supplies',
+            icon: <Archive className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+          {
+            label: 'Produção e BPA',
+            rootPath: '/bpa',
+            icon: <ClipboardPlus className="h-4 w-4 shrink-0" />,
+            badge: null,
+            children: [
+              {
+                label: 'Dashboard',
+                path: '/bpa/dashboard',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Atendimentos',
+                path: '/bpa/appointments',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Inconsistências',
+                path: '/bpa/inconsistencies',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Procedimentos',
+                path: '/bpa/procedures',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Relatórios',
+                path: '/bpa/reports',
+                icon: null,
+                badge: null,
+              },
+            ],
+          },
+          {
+            label: 'Gestão e indicadores',
+            path: '/analytics',
+            icon: <ChartNoAxesCombined className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+          {
+            label: 'Prontuário',
+            path: '/records',
+            icon: <FileHeart className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+          {
+            label: 'Fichas Clínicas',
+            path: '/templates',
+            icon: <ClipboardList className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+          {
+            label: 'Tarefas (Demo)',
+            path: '/demo',
+            icon: <ListTodo className="h-4 w-4 shrink-0" />,
+            badge: 'Ref',
+          },
+          ...(isAdmin
+            ? [
+                {
+                  label: 'Usuários',
+                  path: '/users',
+                  icon: <Users className="h-4 w-4 shrink-0" />,
+                  badge: 'Admin',
+                },
+              ]
+            : []),
+        ],
+      },
+      {
+        heading: 'Conta',
+        items: [
+          {
+            label: 'Meu Perfil',
+            path: '/profile',
+            icon: <User className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+        ],
+      },
+    ],
+    [isAdmin]
+  );
+
+  const getPageContext = (path: string) => {
+    const currentPath = (path || '').replace(/\/$/, '') || '/';
+
+    for (const group of navigationGroups) {
+      for (const item of group.items) {
+        // Se for um Módulo com submenus (children)
+        if (item.children && item.rootPath) {
+          const normalizedRoot = item.rootPath.replace(/\/$/, '');
+          if (currentPath === normalizedRoot || currentPath.startsWith(`${normalizedRoot}/`)) {
+            const activeChild = item.children.find((child) => {
+              if (!child.path) return false;
+              const normalizedChild = child.path.replace(/\/$/, '');
+              return currentPath === normalizedChild || currentPath.startsWith(`${normalizedChild}/`);
+            });
+
+            return {
+              category: item.label, // Ex: "Fluxo assistencial" (Módulo)
+              title: activeChild ? activeChild.label : item.label, // Ex: "Agenda" (Tela/Submenu)
+            };
+          }
+        }
+
+        // Se for um item direto (Sem submenus)
+        if (item.path) {
+          const normalizedItemPath = item.path === '/' ? '/' : item.path.replace(/\/$/, '');
+          const isMatch =
+            normalizedItemPath === '/'
+              ? currentPath === '/'
+              : currentPath === normalizedItemPath || currentPath.startsWith(`${normalizedItemPath}/`);
+
+          if (isMatch) {
+            return {
+              category: null, // Não exibe o grupo "Módulos"
+              title: item.label, // Ex: "Prontuário"
+            };
+          }
+        }
+      }
+    }
+
+    return { category: null, title: 'Painel' };
+  };
+
+  const pageContext = getPageContext(location.pathname);
 
   useEffect(() => {
     setTimeout(() => setIsMobileOpen(false), 0);
-  }, [location.pathname]);
+
+    // Notifica navegações originadas pelo Shell aos MFEs
+    window.dispatchEvent(
+      new CustomEvent('shell-navigated', {
+        detail: { pathname: location.pathname, search: location.search },
+      })
+    );
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const handleMfeNavigation = (event: Event) => {
+      const customEvent = event as CustomEvent<{ pathname: string; search?: string }>;
+      const targetPath = customEvent.detail.pathname + (customEvent.detail.search || '');
+
+      if (location.pathname !== customEvent.detail.pathname) {
+        navigate(targetPath, { replace: true });
+      }
+    };
+
+    window.addEventListener('mfe-navigated', handleMfeNavigation);
+    return () => window.removeEventListener('mfe-navigated', handleMfeNavigation);
+  }, [navigate, location.pathname]);
 
   const toggleSidebar = () => {
     setIsCollapsed((prev) => {
@@ -77,187 +289,10 @@ export function AuthLayout() {
     });
   };
 
-  const toggleGroup = (label: string) => {
-    setExpandedGroups((prev) => ({ ...prev, [label]: !prev[label] }));
+  const toggleGroup = (label: string, currentIsExpanded: boolean) => {
+    setExpandedGroups((prev) => ({ ...prev, [label]: !currentIsExpanded }));
   };
 
-  const handleQuickSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/demo/tasks?search=${encodeURIComponent(searchQuery.trim())}`);
-      setSearchQuery('');
-    }
-  };
-
-  const navigationGroups: NavigationGroup[] = [
-    {
-      heading: 'Visão Geral',
-      items: [
-        {
-          label: 'Início',
-          path: '/',
-          icon: <LayoutDashboard className="h-4 w-4 shrink-0" />,
-          badge: null,
-        },
-      ],
-    },
-    {
-      heading: 'Módulos',
-      items: [
-        {
-          label: 'Fluxo assistencial',
-          icon: <Notebook className="h-4 w-4 shrink-0" />,
-          badge: null,
-          children: [
-            {
-              label: 'Agenda',
-              path: '/schedules',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'Novo agendamento',
-              path: '/schedules/new',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'Confirmações',
-              path: '/schedules/confirmations',
-              icon: null,
-              badge: '2',
-            },
-            {
-              label: 'Pacientes',
-              path: '/schedules/patients',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'E-mails enviados',
-              path: '/schedules/emails',
-              icon: null,
-              badge: null,
-            },
-          ],
-        },
-        {
-          label: 'Estoque e insumos',
-          path: '/supplies',
-          icon: <Archive className="h-4 w-4 shrink-0" />,
-          badge: null,
-        },
-        {
-          label: 'Produção e BPA',
-          icon: <ClipboardPlus className="h-4 w-4 shrink-0" />,
-          badge: null,
-          children: [
-            {
-              label: 'Dashboard',
-              path: '/bpa/dashboard',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'Atendimentos',
-              path: '/bpa/appointments',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'Inconsistências',
-              path: '/bpa/inconsistencies',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'Procedimentos',
-              path: '/bpa/procedures',
-              icon: null,
-              badge: null,
-            },
-            {
-              label: 'Relatórios',
-              path: '/bpa/reports',
-              icon: null,
-              badge: null,
-            },
-          ],
-        },
-        {
-          label: 'Gestão e indicadores',
-          path: '/analytics',
-          icon: <ChartNoAxesCombined className="h-4 w-4 shrink-0" />,
-          badge: null,
-        },
-        {
-          label: 'Prontuário',
-          path: '/records',
-          icon: <FileHeart className="h-4 w-4 shrink-0" />,
-          badge: null,
-        },
-        {
-          label: 'Fichas Clínicas',
-          path: '/templates',
-          icon: <ClipboardList className="h-4 w-4 shrink-0" />,
-          badge: null,
-        },
-        {
-          label: 'Tarefas (Demo)',
-          path: '/demo',
-          icon: <ListTodo className="h-4 w-4 shrink-0" />,
-          badge: 'Ref',
-        },
-        ...(isAdmin
-          ? [
-              {
-                label: 'Usuários',
-                path: '/users',
-                icon: <Users className="h-4 w-4 shrink-0" />,
-                badge: 'Admin',
-              },
-            ]
-          : []),
-      ],
-    },
-    {
-      heading: 'Conta',
-      items: [
-        {
-          label: 'Meu Perfil',
-          path: '/profile',
-          icon: <User className="h-4 w-4 shrink-0" />,
-          badge: null,
-        },
-      ],
-    },
-  ];
-
-  const getPageContext = () => {
-    switch (location.pathname) {
-      case '/schedules':
-        return { title: 'Agenda e fluxo assistencial', category: 'Módulos' };
-      case '/supplies':
-        return { title: 'Estoque e insumos', category: 'Módulos' };
-      case '/bpa':
-        return { title: 'Produção e BPA', category: 'Módulos' };
-      case '/analytics':
-        return { title: 'Gestão e indicadores', category: 'Módulos' };
-      case '/records':
-        return { title: 'Prontuário', category: 'Módulos' };
-      case '/demo':
-        return { title: 'Demonstração', category: 'Módulos' };
-      case '/users':
-        return { title: 'Usuários', category: 'Administração' };
-      case '/profile':
-        return { title: 'Meu Perfil', category: 'Conta' };
-      case '/':
-      default:
-        return { title: 'Dashboard', category: 'Visão Geral' };
-    }
-  };
-
-  const pageContext = getPageContext();
   const showCompactBrand = isCollapsed && !isMobileOpen;
 
   return (
@@ -324,19 +359,23 @@ export function AuthLayout() {
 
               {group.items.map((item: NavigationItem) => {
                 const hasChildren = item.children && item.children.length > 0;
-                const isExpanded = expandedGroups[item.label];
 
                 if (hasChildren) {
-                  const isParentActive = item.children!.some(
-                    (child: NavigationItem) => child.path && (location.pathname === child.path || location.pathname.startsWith(`${child.path}/`))
-                  );
+                  const isParentActive = item.children!.some((child: NavigationItem) => {
+                    if (!child.path) return false;
+                    const normalizedPath = child.path.replace(/\/$/, '');
+                    const normalizedLocation = location.pathname.replace(/\/$/, '');
+                    return normalizedLocation === normalizedPath || normalizedLocation.startsWith(`${normalizedPath}/`);
+                  });
+
+                  const isExpanded = expandedGroups[item.label] ?? isParentActive;
 
                   return (
                     <div key={item.label} className="space-y-1">
                       <button
                         onClick={() => {
                           if (isCollapsed) toggleSidebar();
-                          toggleGroup(item.label);
+                          toggleGroup(item.label, isExpanded);
                         }}
                         title={isCollapsed ? item.label : undefined}
                         className={`w-full flex items-center justify-between rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator ${
@@ -375,7 +414,6 @@ export function AuthLayout() {
                             <NavLink
                               key={child.path}
                               to={child.path!}
-                              end
                               className={({ isActive }) =>
                                 `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator px-3 py-2 ${
                                   isActive
@@ -417,7 +455,6 @@ export function AuthLayout() {
                   <NavLink
                     key={item.label}
                     to={item.path!}
-                    end={item.path === '/'}
                     title={isCollapsed ? item.label : undefined}
                     className={({ isActive }) =>
                       `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator ${
@@ -522,28 +559,26 @@ export function AuthLayout() {
               <BrandAssetSlot variant="reduced" className="hidden min-[340px]:inline-flex" />
             </Link>
 
-            <div className="hidden md:flex items-center gap-2 text-xs text-muted font-medium">
-              <span>{pageContext.category}</span>
-              <span aria-hidden="true">/</span>
-              <span className="font-bold text-heading text-sm">
-                {pageContext.title}
-              </span>
+            <div className="hidden md:flex items-center gap-2 text-xs">
+              {pageContext.category ? (
+                <>
+                  {/* Módulo em destaque */}
+                  <span className="font-bold text-heading text-sm">
+                    {pageContext.category}
+                  </span>
+                  <span className="text-muted" aria-hidden="true">/</span>
+                  {/* Tela / Submenu em cinza */}
+                  <span className="text-muted font-medium">
+                    {pageContext.title}
+                  </span>
+                </>
+              ) : (
+                /* Página única em destaque */
+                <span className="font-bold text-heading text-sm">
+                  {pageContext.title}
+                </span>
+              )}
             </div>
-
-            <form
-              onSubmit={handleQuickSearch}
-              className="hidden lg:flex items-center relative max-w-xs w-full ml-4"
-            >
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar tarefas..."
-                aria-label="Buscar tarefas"
-                className="w-full h-8 pl-8 pr-3 text-xs text-body bg-surface-muted border border-line rounded-lg placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-focus-ring transition-all"
-              />
-            </form>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -558,7 +593,7 @@ export function AuthLayout() {
           </div>
         </header>
 
-        <main id="main-container" className="flex-1 container mx-auto px-4 sm:px-6 py-8 max-w-6xl">
+        <main id="main" className="flex-1 container mx-auto px-4 sm:px-6 py-8 max-w-6xl">
           <Outlet />
         </main>
 

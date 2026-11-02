@@ -1,6 +1,10 @@
 # Guia de Desenvolvimento de Novas Funcionalidades
 
-Este guia explica como adicionar novos módulos e funcionalidades ao template **AppStart** seguindo o fluxo de engenharia de software correto e profissional.
+Este guia explica como adicionar funcionalidades a um MFE da **Clínica Digital
+UFPE** seguindo o fluxo de engenharia de software correto e profissional. Para
+criar um novo domínio, primeiro defina o repositório, as portas e o contrato no
+[catálogo de módulos](module-catalog.md); não coloque a regra de negócio de um
+MFE diretamente no Shell.
 
 ---
 
@@ -110,3 +114,13 @@ pnpm check:all
 - [x] Build de produção do frontend sem erros de TypeScript (`pnpm --dir apps/web build`).
 - [x] Contrato OpenAPI e cliente Orval sincronizados (`pnpm api:check`).
 - [x] Integridade documental verificada (`pnpm docs:check`).
+
+### Passo 6: Integração com o Shell
+
+Depois de validar o MFE isoladamente:
+
+1. Documente o módulo, o repositório e as portas em `docs/module-catalog.md`.
+2. Integre-o ao Shell por contrato e ponto de composição publicados.
+3. Valide login, navegação, carregamento, erros e logout pela experiência
+   composta.
+4. Não compartilhe o banco do Shell nem importe código interno do MFE.

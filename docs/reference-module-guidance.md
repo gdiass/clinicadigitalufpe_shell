@@ -1,6 +1,10 @@
-# Guia do Módulo de Referência (Tasks) e Criação de Novos Módulos
+# Guia do Módulo de Referência (Tasks) e Criação de Funcionalidades
 
-Este documento explica como o módulo de referência pedagógica `tasks` está estruturado e fornece instruções detalhadas sobre como **estudar**, **renomear**, **remover** ou **criar novos módulos** sobre o template AppStart.
+Este documento explica como o módulo de referência pedagógica `tasks` está
+estruturado e fornece instruções detalhadas sobre como **estudar**, **renomear**,
+**remover** ou **criar funcionalidades** no Shell. Novos domínios produtivos
+devem ser criados como MFEs independentes, conforme o
+[ADR-007](decisions/ADR-007-independent-mfe-modules.md).
 
 ---
 

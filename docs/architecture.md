@@ -1,22 +1,34 @@
-# Arquitetura alvo do AppStart
+# Arquitetura do Shell e dos MFEs
 
 ## Visão geral
 
-O AppStart é um template acadêmico high-opinionated. Ele existe para remover decisões estruturais dos alunos e manter o foco em domínio, testes e evolução do sistema.
+O Shell da Clínica Digital UFPE é a aplicação hospedeira da plataforma e também
+uma base pedagógica high-opinionated. Os domínios funcionais são desenvolvidos
+como MFEs independentes para que os times possam aprender, entregar e testar
+sem bloquear uns aos outros. A decisão está detalhada no
+[ADR-007](decisions/ADR-007-independent-mfe-modules.md).
 
 ## Componentes principais
 
 ```text
-apps/
-├── api/     -> NestJS + Prisma + BFF de autenticação
-└── web/     -> React/Vite
+Shell/
+├── apps/api/ -> NestJS + Prisma + BFF de autenticação
+└── apps/web/ -> React/Vite e composição do Shell
+
+MFEs/
+├── Agenda e fluxo assistencial
+├── Estoque e insumos
+├── Produção e BPA
+├── Gestão e indicadores
+├── Prontuário Comum, Modelagem Clínica e Processos
+└── Fichas Clínicas
 
 infra local:
 - PostgreSQL
 - Keycloak
 ```
 
-## Diagrama alvo
+## Diagrama da composição
 
 ```text
 ┌────────────┐
@@ -25,7 +37,7 @@ infra local:
       │
       ▼
 ┌────────────┐
-│ React Web  │
+│ React Web / Shell │
 └─────┬──────┘
       │ /api
       ▼
@@ -41,6 +53,11 @@ infra local:
 │Keycloak  │  │ PostgreSQL │
 └──────────┘  └────────────┘
 ```
+
+Os MFEs são carregados pelo Shell por pontos de integração definidos. Cada um
+mantém sua própria API e banco durante o desenvolvimento; o banco do Shell não
+é compartilhado com os bancos dos domínios. As portas estão no
+[catálogo de módulos](module-catalog.md).
 
 ## Decisões estruturais
 
@@ -80,4 +97,7 @@ O aluno não precisa responder logo no início:
 
 ## Estado da implementação
 
-A infraestrutura Docker de PostgreSQL + Keycloak, o provisionamento inicial de identidade, a API/BFF OIDC e a sessão local opaca já estão disponíveis. A integração visual do frontend e os módulos funcionais restantes continuam como partes incrementais da arquitetura alvo.
+A infraestrutura Docker de PostgreSQL + Keycloak, o provisionamento inicial de
+identidade, a API/BFF OIDC e a sessão local opaca já estão disponíveis no
+Shell. Os MFEs funcionais evoluem em repositórios próprios, seguindo a base
+`clinicadigitalufpe_mfe`.
