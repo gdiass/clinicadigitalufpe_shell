@@ -87,7 +87,7 @@ Browser (React SPA) <--- Cookies HttpOnly ---> NestJS API (BFF) <--- OIDC PKCE -
 ```
 
 O Shell compõe os MFEs de Agenda, Estoque, Produção e BPA, Gestão e indicadores,
-Prontuário, Fichas Clínicas e o módulo de referência Tarefas. Cada MFE possui
+Prontuário, Fichas Clínicas, Telessaúde e o módulo de referência Tarefas. Cada MFE possui
 processos e banco próprios no desenvolvimento local. A decisão está registrada
 no [ADR-007](docs/decisions/ADR-007-independent-mfe-modules.md).
 

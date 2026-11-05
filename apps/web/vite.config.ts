@@ -55,6 +55,13 @@ export default defineConfig({
           entryGlobalName: 'templatesMfe',
           shareScope: 'default',
         },
+        telehealthMfe: {
+          type: 'module',
+          name: 'telehealthMfe', 
+          entry: 'http://localhost:5181/remoteEntry.js', 
+          entryGlobalName: 'telehealthMfe',
+          shareScope: 'default',
+        },
         // Exemplo de configuração de um MFE remoto chamado "demoMfe"
         demoMfe: {
           type: 'module',

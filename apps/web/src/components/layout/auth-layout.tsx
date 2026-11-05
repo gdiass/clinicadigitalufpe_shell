@@ -10,6 +10,7 @@ import {
   ClipboardPlus,
   ExternalLink,
   FileHeart,
+  Headset,
   KeyRound,
   LayoutDashboard,
   ListTodo,
@@ -172,6 +173,12 @@ export function AuthLayout() {
             label: 'Fichas Clínicas',
             path: '/templates',
             icon: <ClipboardList className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+          {
+            label: 'Telessaúde',
+            path: '/telehealth',
+            icon: <Headset className="h-4 w-4 shrink-0" />,
             badge: null,
           },
           {

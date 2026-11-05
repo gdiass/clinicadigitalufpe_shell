@@ -28,6 +28,11 @@ declare module 'templatesMfe/App' {
   export const App: ComponentType<unknown>;
 }
 
+declare module 'telehealthMfe/App' {
+  import type { ComponentType } from 'react';
+  export const App: ComponentType<unknown>;
+}
+
 declare module 'demoMfe/App' {
   import type { ComponentType } from 'react';
   export const App: ComponentType<unknown>;

@@ -22,6 +22,7 @@ MFEs/
 ├── Gestão e indicadores
 ├── Prontuário Comum, Modelagem Clínica e Processos
 └── Fichas Clínicas
+└── Telessaúde
 
 infra local:
 - PostgreSQL
