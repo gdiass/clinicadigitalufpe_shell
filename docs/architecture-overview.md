@@ -19,6 +19,7 @@ flowchart LR
     Indicadores["Gestão e indicadores\n5177 / API 3004"]
     Prontuario["Prontuário\n5178 / API 3005"]
     Formularios["Fichas Clínicas\n5180 / API 3010"]
+    Telessaude["Telessaúde\n5181 / API 3011"]
 
     Browser --> Shell
     Shell --> Agenda
@@ -27,6 +28,7 @@ flowchart LR
     Shell --> Indicadores
     Shell --> Prontuario
     Shell --> Formularios
+    Shell --> Telessaúde
 ```
 
 Cada MFE é desenvolvido e testado isoladamente. O Shell compõe a experiência,

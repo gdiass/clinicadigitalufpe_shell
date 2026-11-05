@@ -21,6 +21,7 @@ PostgreSQL do módulo.
 | Prontuário Comum, Modelagem Clínica e Processos | 5178 | 3005 | 5437 |
 | Exemplo Tarefas | 5179 | 3009 | 5439 |
 | Fichas Clínicas | 5180 | 3010 | 5440 |
+| Telessaúde      | 5181 | 3011 | 5441 |
 
 Cada MFE deve manter suas variáveis de ambiente, banco, migrations, contrato e
 pipeline isolados. O Shell é responsável pela composição da experiência e pela
@@ -36,6 +37,7 @@ integração entre módulos; ele não deve copiar regras de negócio dos MFEs.
 | Gestão e indicadores | [clinicadigitalufpe-indicadores](https://gitlab.cin.ufpe.br/clinicadigitalufpe/clinicadigitalufpe-indicadores) |
 | Prontuário Comum, Modelagem Clínica e Processos | [clinicadigitalufpe-prontuario](https://gitlab.cin.ufpe.br/clinicadigitalufpe/clinicadigitalufpe-prontuario) |
 | Fichas Clínicas | [clinicadigitalufpe-formularios](https://gitlab.cin.ufpe.br/clinicadigitalufpe/clinicadigitalufpe-formularios) |
+| Telessaúde | [clinicadigitalufpe-telessaude](https://gitlab.cin.ufpe.br/clinicadigitalufpe/clinicadigitalufpe-telessaude) |
 
 O módulo Exemplo Tarefas permanece neste repositório como referência
 pedagógica e técnica para novos times.
