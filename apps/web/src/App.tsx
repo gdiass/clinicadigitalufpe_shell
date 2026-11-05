@@ -18,6 +18,7 @@ import { BpaMfe } from './components/mfe/bpa-mfe';
 import { AnalyticsMfe } from './components/mfe/analytics-mfe';
 import { RecordsMfe } from './components/mfe/records-mfe';
 import { TemplatesMfe } from './components/mfe/templates-mfe';
+import { TelehealthMfe } from './components/mfe/telehealth-mfe';
 import { DemoMfe } from './components/mfe/demo-mfe';
 
 const queryClient = new QueryClient({
@@ -68,6 +69,7 @@ export function App() {
                 <Route path="/analytics/*" element={<AnalyticsMfe />} />
                 <Route path="/records/*" element={<RecordsMfe />} />
                 <Route path="/templates/*" element={<TemplatesMfe />} />
+                <Route path="/telehealth/*" element={<TelehealthMfe />} />
                 <Route path="/demo/*" element={<DemoMfe />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route
