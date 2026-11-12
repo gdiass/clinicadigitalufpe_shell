@@ -43,8 +43,11 @@ validate-and-test:
 
 mirror-to-github:
   stage: mirror
-  image: alpine/git:latest
-  before_script: []
+  before_script:
+    - apk add --no-cache git
+  cache: []
+  variables:
+    GIT_STRATEGY: none
   script:
     - |
       if [ -z "$GITHUB_TOKEN" ] || [ -z "$GITHUB_REPOSITORY" ]; then
