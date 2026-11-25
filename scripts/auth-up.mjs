@@ -23,6 +23,7 @@ try {
   await runCommand('node', ['scripts/keycloak-ensure-db.mjs']);
   await runStep('Subindo Keycloak com Docker Compose', 'docker', ['compose', 'up', '-d', 'keycloak']);
   await runCommand('node', ['scripts/keycloak-wait.mjs']);
+  await runCommand('node', ['scripts/keycloak-sync-realm.mjs']);
 
   console.log('Keycloak pronto para uso.');
 } catch (error) {

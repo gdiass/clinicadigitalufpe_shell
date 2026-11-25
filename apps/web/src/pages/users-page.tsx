@@ -28,7 +28,7 @@ import type { ManagedUserDto, PaginatedUsersResponseDto } from '../lib/api-clien
 const createUserSchema = z.object({
   name: z.string().min(2, 'Nome deve possuir ao menos 2 caracteres.').max(120),
   email: z.string().email('Informe um e-mail válido.').max(254),
-  role: z.enum(['ADMIN', 'USER']),
+  role: z.enum(['ADMIN', 'USER', 'PROFISSIONAL', 'RECEPCAO']),
 });
 
 type CreateUserFormValues = z.infer<typeof createUserSchema>;
@@ -365,6 +365,8 @@ export function UsersPage() {
                 >
                   <option value="USER">USER (Aluno / Usuário Comum)</option>
                   <option value="ADMIN">ADMIN (Administrador)</option>
+                  <option value="PROFISSIONAL">PROFISSIONAL (Profissional de Saúde)</option>
+                  <option value="RECEPCAO">RECEPCAO (Recepção/Clínica)</option>
                 </select>
                 {formErrors.role?.message && (
                   <span className="text-xs text-danger-text font-medium">

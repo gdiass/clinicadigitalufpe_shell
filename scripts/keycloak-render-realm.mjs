@@ -17,12 +17,16 @@ try {
     roles: {
       realm: [
         { name: 'admin', description: 'Administrador da aplicação' },
-        { name: 'user', description: 'Usuário padrão da aplicação' }
+        { name: 'user', description: 'Usuário padrão da aplicação' },
+        { name: 'profissional', description: 'Profissional de saúde' },
+        { name: 'recepcao', description: 'Recepção da clínica' }
       ]
     },
     groups: [
       { name: 'admins', realmRoles: ['admin'] },
-      { name: 'users', realmRoles: ['user'] }
+      { name: 'users', realmRoles: ['user'] },
+      { name: 'profissionais', realmRoles: ['profissional'] },
+      { name: 'recepcao', realmRoles: ['recepcao'] }
     ],
     clients: [
       {
@@ -69,7 +73,7 @@ try {
         standardFlowEnabled: false,
         directAccessGrantsEnabled: false,
         serviceAccountsEnabled: true,
-        fullScopeAllowed: false
+        fullScopeAllowed: true
       }
     ],
     users: [

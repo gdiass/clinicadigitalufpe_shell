@@ -8,6 +8,12 @@ import {
 } from '@nestjs/common';
 import type { UserRole } from '@prisma/client';
 import { AUTH_CONFIG, type AuthConfig } from '../config/auth.config';
+import {
+  fromKeycloakApplicationRoles,
+  KEYCLOAK_APPLICATION_ROLES,
+  toKeycloakApplicationRole,
+} from './user-role';
+import { keycloakNameParts } from './keycloak-name';
 
 interface KeycloakUserRepresentation {
   id: string;
@@ -48,13 +54,14 @@ export class KeycloakAdminService {
   constructor(@Inject(AUTH_CONFIG) private readonly config: AuthConfig) {}
 
   async createUser(input: ProviderUserInput): Promise<string> {
+    const { firstName, lastName } = keycloakNameParts(input.name);
     const response = await this.request('/users', {
       method: 'POST',
       body: JSON.stringify({
         username: input.email,
         email: input.email,
-        firstName: input.name,
-        lastName: '',
+        firstName,
+        lastName,
         enabled: true,
         emailVerified: false,
         requiredActions: ['UPDATE_PASSWORD'],
@@ -85,7 +92,7 @@ export class KeycloakAdminService {
     );
     return {
       user,
-      applicationRole: roles.some((role) => role.name === 'admin') ? 'ADMIN' : 'USER',
+      applicationRole: fromKeycloakApplicationRoles(roles.map((role) => role.name)),
     };
   }
 
@@ -96,12 +103,17 @@ export class KeycloakAdminService {
       if (input.name !== undefined || input.email !== undefined) {
         const email = input.email ?? previous.user.email ?? previous.user.username;
         if (!email) throw new BadGatewayException('Identidade Keycloak sem e-mail utilizável.');
+        const names = input.name !== undefined
+          ? keycloakNameParts(input.name)
+          : {
+              firstName: previous.user.firstName ?? '',
+              lastName: previous.user.lastName ?? previous.user.firstName ?? '',
+            };
         await this.putUser(userId, {
           ...previous.user,
           username: email,
           email,
-          firstName: input.name ?? previous.user.firstName ?? '',
-          lastName: input.name !== undefined ? '' : previous.user.lastName,
+          ...names,
         });
       }
       if (desiredRole !== previous.applicationRole) await this.setApplicationRole(userId, desiredRole);
@@ -138,7 +150,9 @@ export class KeycloakAdminService {
   private async setApplicationRole(userId: string, role: UserRole): Promise<void> {
     const mappingPath = `/users/${encodeURIComponent(userId)}/role-mappings/realm`;
     const assigned = await this.json<KeycloakRoleRepresentation[]>(mappingPath);
-    const applicationRoles = assigned.filter((item) => item.name === 'admin' || item.name === 'user');
+    const applicationRoles = assigned.filter(
+      (item) => KEYCLOAK_APPLICATION_ROLES.includes(item.name),
+    );
     if (applicationRoles.length > 0) {
       await this.request(mappingPath, {
         method: 'DELETE',
@@ -146,7 +160,7 @@ export class KeycloakAdminService {
       }, [204]);
     }
 
-    const roleName = role === 'ADMIN' ? 'admin' : 'user';
+    const roleName = toKeycloakApplicationRole(role);
     const desired = await this.json<KeycloakRoleRepresentation>(`/roles/${encodeURIComponent(roleName)}`);
     await this.request(mappingPath, {
       method: 'POST',
@@ -184,9 +198,13 @@ export class KeycloakAdminService {
       this.accessToken = undefined;
       throw new ServiceUnavailableException('Credenciais da integração administrativa do Keycloak foram rejeitadas.');
     }
-    if (response.status === 404) throw new NotFoundException('Identidade não encontrada no Keycloak.');
+    if (response.status === 404) {
+      throw new NotFoundException(`Recurso não encontrado no Keycloak (${init.method ?? 'GET'} ${path}).`);
+    }
     if (response.status === 409) throw new ConflictException('Já existe uma identidade com os dados informados.');
-    throw new BadGatewayException(`Keycloak Admin API rejeitou a operação (${response.status}).`);
+    throw new BadGatewayException(
+      `Keycloak Admin API rejeitou a operação (${init.method ?? 'GET'} ${path}: ${response.status}).`,
+    );
   }
 
   private async token(): Promise<string> {

@@ -12,4 +12,6 @@ export type CreateUserDtoRole = typeof CreateUserDtoRole[keyof typeof CreateUser
 export const CreateUserDtoRole = {
   USER: 'USER',
   ADMIN: 'ADMIN',
+  PROFISSIONAL: 'PROFISSIONAL',
+  RECEPCAO: 'RECEPCAO',
 } as const;

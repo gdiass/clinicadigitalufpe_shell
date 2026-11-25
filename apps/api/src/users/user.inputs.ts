@@ -39,10 +39,10 @@ export function normalizeEmail(value: unknown): string {
 }
 
 function role(value: unknown): UserRole {
-  if (value !== UserRole.ADMIN && value !== UserRole.USER) {
-    throw new BadRequestException('Papel deve ser ADMIN ou USER.');
+  if (!Object.values(UserRole).includes(value as UserRole)) {
+    throw new BadRequestException('Papel deve ser USER, ADMIN, PROFISSIONAL ou RECEPCAO.');
   }
-  return value;
+  return value as UserRole;
 }
 
 export function parseCreateUserInput(input: unknown): CreateUserInput {

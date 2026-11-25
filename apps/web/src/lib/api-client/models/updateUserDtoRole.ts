@@ -12,4 +12,6 @@ export type UpdateUserDtoRole = typeof UpdateUserDtoRole[keyof typeof UpdateUser
 export const UpdateUserDtoRole = {
   USER: 'USER',
   ADMIN: 'ADMIN',
+  PROFISSIONAL: 'PROFISSIONAL',
+  RECEPCAO: 'RECEPCAO',
 } as const;

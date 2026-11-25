@@ -12,4 +12,6 @@ export type SafeUserProfileDtoRole = typeof SafeUserProfileDtoRole[keyof typeof 
 export const SafeUserProfileDtoRole = {
   USER: 'USER',
   ADMIN: 'ADMIN',
+  PROFISSIONAL: 'PROFISSIONAL',
+  RECEPCAO: 'RECEPCAO',
 } as const;
