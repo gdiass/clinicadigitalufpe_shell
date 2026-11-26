@@ -2,6 +2,7 @@ import { Inject, Injectable, OnModuleDestroy, OnModuleInit, UnauthorizedExceptio
 import { createHash, randomBytes } from 'node:crypto';
 import { AUTH_CONFIG, type AuthConfig } from '../config/auth.config';
 import { PrismaService } from '../prisma/prisma.service';
+import { formAccessFromRealmRoles } from './form-access';
 import type { ResolvedSession, SafeUserProfile } from './auth.types';
 
 export function hashSessionToken(token: string): string {
@@ -28,7 +29,7 @@ export class SessionService implements OnModuleInit, OnModuleDestroy {
     if (this.cleanupTimer) clearInterval(this.cleanupTimer);
   }
 
-  async create(user: { id: string; keycloakUserId: string }): Promise<{ token: string; expiresAt: Date }> {
+  async create(user: { id: string; keycloakUserId: string }, realmRoles: string[]): Promise<{ token: string; expiresAt: Date }> {
     const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + this.config.sessionTtlMs);
     await this.prisma.session.create({
@@ -36,6 +37,7 @@ export class SessionService implements OnModuleInit, OnModuleDestroy {
         tokenHash: hashSessionToken(token),
         userProfileId: user.id,
         keycloakSubject: user.keycloakUserId,
+        realmRoles,
         expiresAt,
       },
     });
@@ -66,6 +68,7 @@ export class SessionService implements OnModuleInit, OnModuleDestroy {
       name: session.userProfile.name,
       email: session.userProfile.email,
       role: session.userProfile.roleSnapshot,
+      ...formAccessFromRealmRoles(session.realmRoles),
     };
     return {
       id: session.id,
