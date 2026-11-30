@@ -43,7 +43,15 @@ export const administrativeShifts = [
 export const administrativeSpecificFields = ['adminSector', 'adminRoleTitle', 'adminRegistration', 'adminShift'] as const;
 export const clinicSpecificFields = ['clinicCnpj', 'clinicTradeName', 'clinicCnes', 'clinicFacilityType', 'clinicSpecialties'] as const;
 export const healthSpecificFields = ['healthCouncil', 'healthCouncilRegistration', 'healthSpecialties'] as const;
-export const studentSpecificFields = ['studentInstitution', 'studentCourse', 'studentRegistration'] as const;
+export const studentPeriods = ['1º', '2º', '3º', '4º', '5º', '6º', '7º', '8º', '9º', '10º'] as const;
+export const studentSpecificFields = [
+  'studentInstitution',
+  'studentCourse',
+  'studentRegistration',
+  'studentPeriod',
+  'studentSupervisor',
+  'studentWeeklyHours',
+] as const;
 export const emergencyFields = ['emergencyName', 'emergencyPhone', 'emergencyRelationship'] as const;
 export const clinicFacilityTypes = [
   { value: 'CLINICA_MEDICA', label: 'Clínica médica' },
@@ -157,6 +165,9 @@ const teamDataSchema = basicDataSchema.extend({
   studentInstitution: z.string(),
   studentCourse: z.string(),
   studentRegistration: z.string(),
+  studentPeriod: z.string(),
+  studentSupervisor: z.string(),
+  studentWeeklyHours: z.string(),
 });
 
 const administrativeDataSchema = teamDataSchema.extend({
@@ -207,6 +218,9 @@ const studentDataSchema = teamDataSchema.extend({
   studentInstitution: z.string().trim().min(2, 'Informe a instituição de ensino.').max(160),
   studentCourse: z.string().trim().min(2, 'Informe o curso.').max(120),
   studentRegistration: z.string().trim().min(2, 'Informe a matrícula acadêmica.').max(40),
+  studentPeriod: z.enum(studentPeriods, { message: 'Selecione um período entre 1º e 10º.' }),
+  studentSupervisor: z.string().trim().min(2, 'Informe o supervisor responsável.').max(120, 'Use no máximo 120 caracteres.'),
+  studentWeeklyHours: z.string().trim().max(20, 'Use no máximo 20 caracteres.'),
 });
 
 const optionalChoice = (options: readonly [string, ...string[]]) =>
@@ -273,4 +287,5 @@ export const emptyBasicData: BasicData = {
   clinicTradeName: '', clinicCnpj: '', clinicCnes: '', clinicFacilityType: '', clinicSpecialties: '',
   healthCouncil: '', healthCouncilRegistration: '', healthSpecialties: '',
   studentInstitution: '', studentCourse: '', studentRegistration: '',
+  studentPeriod: '', studentSupervisor: '', studentWeeklyHours: '',
 };

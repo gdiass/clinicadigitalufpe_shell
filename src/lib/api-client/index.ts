@@ -21,6 +21,7 @@ import type {
   ProblemDetailsDto,
   RegistrationResponseDto,
   SetUserStatusDto,
+  StudentProfileResponseDto,
   UpdateSelfUserDto,
   UpdateUserDto,
   UserControllerListParams
@@ -1172,6 +1173,107 @@ return customFetch<clinicControllerCreateResponse>(getClinicControllerCreateUrl(
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
     body: JSON.stringify(createClinicUserDto)
+  }
+);}
+
+
+
+export type studentControllerFindAllResponse200 = {
+  data: StudentProfileResponseDto[]
+  status: 200
+}
+
+export type studentControllerFindAllResponse401 = {
+  data: ProblemDetailsDto
+  status: 401
+}
+
+export type studentControllerFindAllResponse403 = {
+  data: ProblemDetailsDto
+  status: 403
+}
+
+export type studentControllerFindAllResponseSuccess = (studentControllerFindAllResponse200) & {
+  headers: Headers;
+};
+export type studentControllerFindAllResponseError = (studentControllerFindAllResponse401 | studentControllerFindAllResponse403) & {
+  headers: Headers;
+};
+
+export type studentControllerFindAllResponse = (studentControllerFindAllResponseSuccess | studentControllerFindAllResponseError)
+
+export const getStudentControllerFindAllUrl = () => {
+
+
+
+
+  return `/api/v1/users/students`
+}
+
+/**
+ * @summary Listar estudantes e estagiários
+ */
+export const studentControllerFindAll = async ( options?: Parameters<typeof customFetch>[1]): Promise<studentControllerFindAllResponse> => {
+
+  return customFetch<studentControllerFindAllResponse>(getStudentControllerFindAllUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+export type studentControllerFindByIdResponse200 = {
+  data: StudentProfileResponseDto
+  status: 200
+}
+
+export type studentControllerFindByIdResponse401 = {
+  data: ProblemDetailsDto
+  status: 401
+}
+
+export type studentControllerFindByIdResponse403 = {
+  data: ProblemDetailsDto
+  status: 403
+}
+
+export type studentControllerFindByIdResponse404 = {
+  data: ProblemDetailsDto
+  status: 404
+}
+
+export type studentControllerFindByIdResponseSuccess = (studentControllerFindByIdResponse200) & {
+  headers: Headers;
+};
+export type studentControllerFindByIdResponseError = (studentControllerFindByIdResponse401 | studentControllerFindByIdResponse403 | studentControllerFindByIdResponse404) & {
+  headers: Headers;
+};
+
+export type studentControllerFindByIdResponse = (studentControllerFindByIdResponseSuccess | studentControllerFindByIdResponseError)
+
+export const getStudentControllerFindByIdUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/users/students/${id}`
+}
+
+/**
+ * @summary Consultar cadastro de estudante ou estagiário
+ */
+export const studentControllerFindById = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<studentControllerFindByIdResponse> => {
+
+  return customFetch<studentControllerFindByIdResponse>(getStudentControllerFindByIdUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
   }
 );}
 

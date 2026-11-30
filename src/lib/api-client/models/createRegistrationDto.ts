@@ -9,6 +9,7 @@ import type { CreateRegistrationDtoAdminSector } from './createRegistrationDtoAd
 import type { CreateRegistrationDtoAdminShift } from './createRegistrationDtoAdminShift';
 import type { CreateRegistrationDtoClinicFacilityType } from './createRegistrationDtoClinicFacilityType';
 import type { CreateRegistrationDtoProfile } from './createRegistrationDtoProfile';
+import type { CreateRegistrationDtoStudentPeriod } from './createRegistrationDtoStudentPeriod';
 
 export interface CreateRegistrationDto {
   profile: CreateRegistrationDtoProfile;
@@ -75,4 +76,12 @@ export interface CreateRegistrationDto {
   studentCourse?: string;
   /** @maxLength 40 */
   studentRegistration?: string;
+  studentPeriod?: CreateRegistrationDtoStudentPeriod;
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  studentSupervisor?: string;
+  /** @maxLength 20 */
+  studentWeeklyHours?: string;
 }

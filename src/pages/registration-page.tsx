@@ -30,6 +30,7 @@ import {
   raceOptions,
   registrationProfiles,
   registrationSchema,
+  studentPeriods,
   type BasicData,
   type RegistrationProfile,
 } from './registration-model';
@@ -79,6 +80,9 @@ const fields = {
   studentInstitution: { label: 'Instituição de ensino', placeholder: 'Nome da faculdade ou escola' },
   studentCourse: { label: 'Curso', placeholder: 'Ex.: Enfermagem' },
   studentRegistration: { label: 'Matrícula acadêmica', placeholder: 'Número de matrícula' },
+  studentPeriod: { label: 'Período', placeholder: 'Selecione ou digite de 1º a 10º', options: studentPeriods, autocomplete: true },
+  studentSupervisor: { label: 'Supervisor responsável', placeholder: 'Dra. Ana Souza' },
+  studentWeeklyHours: { label: 'Carga horária semanal', placeholder: '20h', optional: true },
 } as const;
 
 const patientSections = [
@@ -269,6 +273,9 @@ export function RegistrationPage() {
             studentInstitution: formData.studentInstitution.trim(),
             studentCourse: formData.studentCourse.trim(),
             studentRegistration: formData.studentRegistration.trim(),
+            studentPeriod: formData.studentPeriod as CreateRegistrationDto['studentPeriod'],
+            studentSupervisor: formData.studentSupervisor.trim(),
+            studentWeeklyHours: formData.studentWeeklyHours.trim() || undefined,
           } : {}),
         }),
       };
@@ -314,6 +321,7 @@ export function RegistrationPage() {
     const error = errors[name]?.message;
     const description = [error && `error-${name}`, isCep && 'cep-help', isCep && 'cep-result'].filter(Boolean).join(' ');
     const multiline = 'multiline' in field;
+    const autocomplete = 'autocomplete' in field;
     const fullWidth = multiline || name === 'address' || (isPatient && (name === 'name' || name === 'cns'));
     const control = {
       id: `registration-${name}`,
@@ -324,7 +332,7 @@ export function RegistrationPage() {
     };
 
     return <div key={name} className={`[&>div>label]:text-base ${fullWidth ? 'sm:col-span-2' : ''}`}>
-      {'options' in field || multiline ? <div className="flex w-full flex-col gap-1.5">
+      {('options' in field && !autocomplete) || multiline ? <div className="flex w-full flex-col gap-1.5">
         <label htmlFor={control.id} className="text-base font-medium text-heading">{label}</label>
         {'options' in field ? <select {...control} className={`${fieldClassName} w-full border px-3 text-body focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring`}>
           <option value="">Selecione</option>
@@ -339,12 +347,19 @@ export function RegistrationPage() {
         placeholder={'placeholder' in field ? field.placeholder : undefined}
         autoComplete={'autoComplete' in field ? field.autoComplete : undefined}
         inputMode={'inputMode' in field ? field.inputMode : undefined}
+        list={autocomplete ? `registration-${name}-options` : undefined}
         {...control} label={label} className={fieldClassName}
         onChange={event => {
           if (format) event.target.value = format(event.target.value);
           if (name === 'street') markStreetEdited();
           void input.onChange(event);
         }} />}
+      {autocomplete && 'options' in field && <datalist id={`registration-${name}-options`}>
+        {(field.options as readonly SelectOption[]).map(option => {
+          const value = typeof option === 'string' ? option : option.value;
+          return <option key={value} value={value} />;
+        })}
+      </datalist>}
       {error && <p role="alert" id={`error-${name}`} className="mt-1 text-base text-danger-text">{error}</p>}
       {isCep && <>
         <p id="cep-help" className="mt-1 text-base text-muted">Usamos o ViaCEP para buscar a rua pelo CEP.</p>

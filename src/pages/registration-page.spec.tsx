@@ -342,14 +342,67 @@ describe('Cadastro — KAN-80 e KAN-81', () => {
         fireEvent.change(screen.getByLabelText(/Instituição de ensino/), { target: { value: 'UFPE' } });
         fireEvent.change(screen.getByLabelText(/^Curso/), { target: { value: 'Enfermagem' } });
         fireEvent.change(screen.getByLabelText(/Matrícula acadêmica/), { target: { value: '20260001' } });
+        const period = screen.getByLabelText(/Período/);
+        expect(period).toHaveAttribute('list', 'registration-studentPeriod-options');
+        expect(document.querySelectorAll('#registration-studentPeriod-options option')).toHaveLength(10);
+        fireEvent.click(screen.getByRole('button', { name: 'Revisar dados' }));
+        expect(await screen.findByText('Selecione um período entre 1º e 10º.')).toBeInTheDocument();
+        expect(screen.getByText('Informe o supervisor responsável.')).toBeInTheDocument();
+        fireEvent.change(period, { target: { value: '3º' } });
+        fireEvent.change(screen.getByLabelText(/Supervisor responsável/), { target: { value: 'Dra. Ana Souza' } });
+        fireEvent.change(screen.getByLabelText(/Carga horária semanal/), { target: { value: '20h' } });
       }
       fireEvent.click(screen.getByRole('button', { name: 'Revisar dados' }));
       expect(await screen.findByText('Rua das Flores')).toBeInTheDocument();
       expect(screen.getByText('10')).toBeInTheDocument();
       if (profile === 'profissional de saúde') expect(screen.getByText('COREN')).toBeInTheDocument();
-      else expect(screen.getByText('UFPE')).toBeInTheDocument();
+      else {
+        expect(screen.getByText('UFPE')).toBeInTheDocument();
+        expect(screen.getByText('3º')).toBeInTheDocument();
+        expect(screen.getByText('Dra. Ana Souza')).toBeInTheDocument();
+        expect(screen.getByText('20h')).toBeInTheDocument();
+      }
     },
   );
+
+  it('envia os novos dados acadêmicos do estudante para a API', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(addressResponse({ logradouro: 'Rua das Flores' })));
+    const registrationSpy = vi.spyOn(apiClient, 'registrationControllerRegister').mockResolvedValue({
+      status: 201,
+      headers: new Headers(),
+      data: { isActive: false, role: 'USER', requestedRole: 'ESTUDANTE' },
+    } as never);
+
+    openRegistration();
+    fireEvent.click(screen.getByRole('button', { name: 'Equipe e instituições' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Selecionar estudante / estagiário' }));
+    fillBasicData();
+    fillAddress();
+    fireEvent.click(screen.getByRole('button', { name: 'Próximo' }));
+    await screen.findByRole('heading', { level: 2, name: 'Dados acadêmicos' });
+    fireEvent.change(screen.getByLabelText(/Instituição de ensino/), { target: { value: 'UFPE' } });
+    fireEvent.change(screen.getByLabelText(/^Curso/), { target: { value: 'Enfermagem' } });
+    fireEvent.change(screen.getByLabelText(/Matrícula acadêmica/), { target: { value: '20260001' } });
+    fireEvent.change(screen.getByLabelText(/Período/), { target: { value: '3º' } });
+    fireEvent.change(screen.getByLabelText(/Supervisor responsável/), { target: { value: 'Dra. Ana Souza' } });
+    fireEvent.change(screen.getByLabelText(/Carga horária semanal/), { target: { value: '20h' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Revisar dados' }));
+    await screen.findByRole('heading', { level: 1, name: 'Revise as informações' });
+
+    fireEvent.change(screen.getByLabelText(/Senha/), { target: { value: 'uma-senha-segura-123' } });
+    fireEvent.change(screen.getByLabelText(/Confirme a senha/), { target: { value: 'uma-senha-segura-123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar solicitação' }));
+    await screen.findByRole('heading', { level: 1, name: 'Solicitação enviada!' });
+    expect(registrationSpy).toHaveBeenCalledWith(expect.objectContaining({
+      profile: 'ESTUDANTE',
+      studentInstitution: 'UFPE',
+      studentCourse: 'Enfermagem',
+      studentRegistration: '20260001',
+      studentPeriod: '3º',
+      studentSupervisor: 'Dra. Ana Souza',
+      studentWeeklyHours: '20h',
+    }));
+  });
 
   it('valida dados funcionais e cadastra profissional administrativo via API', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(addressResponse({ logradouro: 'Rua das Flores' })));
