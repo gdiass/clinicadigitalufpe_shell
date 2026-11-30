@@ -81,8 +81,8 @@ const fields = {
   studentCourse: { label: 'Curso', placeholder: 'Ex.: Enfermagem' },
   studentRegistration: { label: 'Matrícula acadêmica', placeholder: 'Número de matrícula' },
   studentPeriod: { label: 'Período', placeholder: 'Selecione ou digite de 1º a 10º', options: studentPeriods, autocomplete: true },
-  studentSupervisor: { label: 'Supervisor responsável', placeholder: 'Dra. Ana Souza' },
-  studentWeeklyHours: { label: 'Carga horária semanal', placeholder: '20h', optional: true },
+  studentSupervisor: { label: 'Supervisor responsável', placeholder: 'Ex.: Dra. Ana Souza' },
+  studentWeeklyHours: { label: 'Carga horária semanal', placeholder: 'Ex.: 20h', optional: true },
 } as const;
 
 const patientSections = [

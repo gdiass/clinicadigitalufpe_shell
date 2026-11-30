@@ -345,6 +345,8 @@ describe('Cadastro — KAN-80 e KAN-81', () => {
         const period = screen.getByLabelText(/Período/);
         expect(period).toHaveAttribute('list', 'registration-studentPeriod-options');
         expect(document.querySelectorAll('#registration-studentPeriod-options option')).toHaveLength(10);
+        expect(screen.getByLabelText(/Supervisor responsável/)).toHaveAttribute('placeholder', 'Ex.: Dra. Ana Souza');
+        expect(screen.getByLabelText(/Carga horária semanal/)).toHaveAttribute('placeholder', 'Ex.: 20h');
         fireEvent.click(screen.getByRole('button', { name: 'Revisar dados' }));
         expect(await screen.findByText('Selecione um período entre 1º e 10º.')).toBeInTheDocument();
         expect(screen.getByText('Informe o supervisor responsável.')).toBeInTheDocument();
