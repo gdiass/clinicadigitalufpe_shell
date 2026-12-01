@@ -57,3 +57,91 @@ describe('AuthLayout', () => {
     expect(screen.getByText('Encerrar Sessão (Sair)')).toBeInTheDocument();
   });
 });
+
+describe('AuthLayout — grupo Prontuário no menu', () => {
+  const subitens = [
+    { nome: 'Pacientes', rota: '/records/pacientes' },
+    { nome: 'Em atendimento', rota: '/records/em-atendimento' },
+    { nome: 'Meus rascunhos', rota: '/records/meus-rascunhos' },
+    { nome: 'Resultados pendentes', rota: '/records/resultados-pendentes' },
+  ];
+
+  const renderizar = (rota = '/') => {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    return render(
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <MemoryRouter initialEntries={[rota]}>
+            <AuthLayout />
+          </MemoryRouter>
+        </ThemeProvider>
+      </QueryClientProvider>,
+    );
+  };
+
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem('appstart_sidebar_collapsed', 'false');
+  });
+
+  it('começa fechado fora do módulo e o botão do grupo recebe o foco', () => {
+    renderizar('/');
+
+    const grupo = screen.getByRole('button', { name: 'Prontuário' });
+    expect(grupo.tagName).toBe('BUTTON');
+    expect(grupo).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('link', { name: 'Em atendimento' })).not.toBeInTheDocument();
+
+    grupo.focus();
+    expect(grupo).toHaveFocus();
+  });
+
+  it('abre e fecha o grupo mostrando os quatro sub-itens com as rotas do módulo', () => {
+    renderizar('/');
+    const grupo = screen.getByRole('button', { name: 'Prontuário' });
+
+    fireEvent.click(grupo);
+
+    expect(grupo).toHaveAttribute('aria-expanded', 'true');
+    for (const { nome, rota } of subitens) {
+      expect(screen.getByRole('link', { name: nome })).toHaveAttribute('href', rota);
+    }
+
+    fireEvent.click(grupo);
+
+    expect(grupo).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('link', { name: 'Em atendimento' })).not.toBeInTheDocument();
+  });
+
+  it('abre o grupo e destaca o sub-item quando o usuário já está no módulo', () => {
+    renderizar('/records/em-atendimento');
+
+    const grupo = screen.getByRole('button', { name: 'Prontuário' });
+    expect(grupo).toHaveAttribute('aria-expanded', 'true');
+    expect(grupo.className).toContain('bg-sidebar-active');
+    expect(screen.getByRole('link', { name: 'Em atendimento' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Pacientes' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('não destaca o grupo quando o usuário está em outro módulo', () => {
+    renderizar('/templates');
+
+    const grupo = screen.getByRole('button', { name: 'Prontuário' });
+    expect(grupo.className).not.toContain('bg-sidebar-active');
+  });
+
+  it('no modo só ícones, clicar expande o menu e abre o grupo', () => {
+    localStorage.setItem('appstart_sidebar_collapsed', 'true');
+    renderizar('/');
+
+    fireEvent.click(screen.getByTitle('Prontuário'));
+
+    const grupo = screen.getByRole('button', { name: 'Prontuário' });
+    expect(grupo).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: 'Pacientes' })).toHaveAttribute('href', '/records/pacientes');
+    expect(localStorage.getItem('appstart_sidebar_collapsed')).toBe('false');
+  });
+});
