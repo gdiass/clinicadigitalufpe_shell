@@ -165,9 +165,35 @@ export function AuthLayout() {
           },
           {
             label: 'Prontuário',
-            path: '/records',
+            rootPath: '/records',
             icon: <FileHeart className="h-4 w-4 shrink-0" />,
             badge: null,
+            children: [
+              {
+                label: 'Pacientes',
+                path: '/records/pacientes',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Em atendimento',
+                path: '/records/em-atendimento',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Meus rascunhos',
+                path: '/records/meus-rascunhos',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Resultados pendentes',
+                path: '/records/resultados-pendentes',
+                icon: null,
+                badge: null,
+              },
+            ],
           },
           {
             label: 'Fichas Clínicas',
