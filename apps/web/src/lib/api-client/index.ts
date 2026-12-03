@@ -6,22 +6,15 @@
  * OpenAPI spec version: 1.0.0
  */
 import type {
-  AdministrativeProfileResponseDto,
   AuthControllerCallbackParams,
   AuthControllerLoginParams,
   AuthMeResponseDto,
-  ClinicProfileResponseDto,
-  CreateAdministrativeUserDto,
-  CreateClinicUserDto,
-  CreateRegistrationDto,
   CreateUserDto,
   LoginRequestDto,
   ManagedUserDto,
   PaginatedUsersResponseDto,
   ProblemDetailsDto,
-  RegistrationResponseDto,
   SetUserStatusDto,
-  StudentProfileResponseDto,
   UpdateSelfUserDto,
   UpdateUserDto,
   UserControllerListParams
@@ -148,16 +141,8 @@ export const authControllerDirectLogin = async (loginRequestDto: LoginRequestDto
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
     if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
+    if (Array.isArray(h)) return Object.fromEntries(h);
+    return h;
   };
 return customFetch<authControllerDirectLoginResponse>(getAuthControllerDirectLoginUrl(),
   {
@@ -572,16 +557,8 @@ export const userControllerCreate = async (createUserDto: CreateUserDto, options
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
     if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
+    if (Array.isArray(h)) return Object.fromEntries(h);
+    return h;
   };
 return customFetch<userControllerCreateResponse>(getUserControllerCreateUrl(),
   {
@@ -634,16 +611,8 @@ export const userControllerUpdateMe = async (updateSelfUserDto: UpdateSelfUserDt
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
     if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
+    if (Array.isArray(h)) return Object.fromEntries(h);
+    return h;
   };
 return customFetch<userControllerUpdateMeResponse>(getUserControllerUpdateMeUrl(),
   {
@@ -760,16 +729,8 @@ export const userControllerUpdate = async (id: string,
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
     if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
+    if (Array.isArray(h)) return Object.fromEntries(h);
+    return h;
   };
 return customFetch<userControllerUpdateResponse>(getUserControllerUpdateUrl(id),
   {
@@ -833,16 +794,8 @@ export const userControllerSetStatus = async (id: string,
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
     if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
+    if (Array.isArray(h)) return Object.fromEntries(h);
+    return h;
   };
 return customFetch<userControllerSetStatusResponse>(getUserControllerSetStatusUrl(id),
   {
@@ -852,430 +805,5 @@ return customFetch<userControllerSetStatusResponse>(getUserControllerSetStatusUr
     body: JSON.stringify(setUserStatusDto)
   }
 );}
-
-
-
-export type userControllerApproveResponse200 = {
-  data: ManagedUserDto
-  status: 200
-}
-
-export type userControllerApproveResponse401 = {
-  data: ProblemDetailsDto
-  status: 401
-}
-
-export type userControllerApproveResponse403 = {
-  data: ProblemDetailsDto
-  status: 403
-}
-
-export type userControllerApproveResponse404 = {
-  data: ProblemDetailsDto
-  status: 404
-}
-
-export type userControllerApproveResponse409 = {
-  data: ProblemDetailsDto
-  status: 409
-}
-
-export type userControllerApproveResponseSuccess = (userControllerApproveResponse200) & {
-  headers: Headers;
-};
-export type userControllerApproveResponseError = (userControllerApproveResponse401 | userControllerApproveResponse403 | userControllerApproveResponse404 | userControllerApproveResponse409) & {
-  headers: Headers;
-};
-
-export type userControllerApproveResponse = (userControllerApproveResponseSuccess | userControllerApproveResponseError)
-
-export const getUserControllerApproveUrl = (id: string,) => {
-
-
-
-
-  return `/api/v1/users/${id}/approve`
-}
-
-/**
- * @summary Aprovar solicitação de cadastro (ADMIN)
- */
-export const userControllerApprove = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<userControllerApproveResponse> => {
-
-  return customFetch<userControllerApproveResponse>(getUserControllerApproveUrl(id),
-  {
-    ...options,
-    method: 'POST'
-
-
-  }
-);}
-
-
-
-export type registrationControllerRegisterResponse201 = {
-  data: RegistrationResponseDto
-  status: 201
-}
-
-export type registrationControllerRegisterResponse400 = {
-  data: ProblemDetailsDto
-  status: 400
-}
-
-export type registrationControllerRegisterResponse409 = {
-  data: ProblemDetailsDto
-  status: 409
-}
-
-export type registrationControllerRegisterResponseSuccess = (registrationControllerRegisterResponse201) & {
-  headers: Headers;
-};
-export type registrationControllerRegisterResponseError = (registrationControllerRegisterResponse400 | registrationControllerRegisterResponse409) & {
-  headers: Headers;
-};
-
-export type registrationControllerRegisterResponse = (registrationControllerRegisterResponseSuccess | registrationControllerRegisterResponseError)
-
-export const getRegistrationControllerRegisterUrl = () => {
-
-
-
-
-  return `/api/v1/users/registrations`
-}
-
-/**
- * @summary Solicitar cadastro de um perfil
- */
-export const registrationControllerRegister = async (createRegistrationDto: CreateRegistrationDto, options?: Parameters<typeof customFetch>[1]): Promise<registrationControllerRegisterResponse> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<registrationControllerRegisterResponse>(getRegistrationControllerRegisterUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createRegistrationDto)
-  }
-);}
-
-
-
-export type administrativeControllerCreateResponse201 = {
-  data: AdministrativeProfileResponseDto
-  status: 201
-}
-
-export type administrativeControllerCreateResponse400 = {
-  data: ProblemDetailsDto
-  status: 400
-}
-
-export type administrativeControllerCreateResponse409 = {
-  data: ProblemDetailsDto
-  status: 409
-}
-
-export type administrativeControllerCreateResponseSuccess = (administrativeControllerCreateResponse201) & {
-  headers: Headers;
-};
-export type administrativeControllerCreateResponseError = (administrativeControllerCreateResponse400 | administrativeControllerCreateResponse409) & {
-  headers: Headers;
-};
-
-export type administrativeControllerCreateResponse = (administrativeControllerCreateResponseSuccess | administrativeControllerCreateResponseError)
-
-export const getAdministrativeControllerCreateUrl = () => {
-
-
-
-
-  return `/api/v1/users/administrative`
-}
-
-/**
- * @summary Cadastrar profissional administrativo
- */
-export const administrativeControllerCreate = async (createAdministrativeUserDto: CreateAdministrativeUserDto, options?: Parameters<typeof customFetch>[1]): Promise<administrativeControllerCreateResponse> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<administrativeControllerCreateResponse>(getAdministrativeControllerCreateUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createAdministrativeUserDto)
-  }
-);}
-
-
-
-export type administrativeControllerFindAllResponse200 = {
-  data: AdministrativeProfileResponseDto[]
-  status: 200
-}
-
-export type administrativeControllerFindAllResponseSuccess = (administrativeControllerFindAllResponse200) & {
-  headers: Headers;
-};
-;
-
-export type administrativeControllerFindAllResponse = (administrativeControllerFindAllResponseSuccess)
-
-export const getAdministrativeControllerFindAllUrl = () => {
-
-
-
-
-  return `/api/v1/users/administrative`
-}
-
-/**
- * @summary Listar profissionais administrativos
- */
-export const administrativeControllerFindAll = async ( options?: Parameters<typeof customFetch>[1]): Promise<administrativeControllerFindAllResponse> => {
-
-  return customFetch<administrativeControllerFindAllResponse>(getAdministrativeControllerFindAllUrl(),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export type administrativeControllerFindByIdResponse200 = {
-  data: AdministrativeProfileResponseDto
-  status: 200
-}
-
-export type administrativeControllerFindByIdResponse404 = {
-  data: ProblemDetailsDto
-  status: 404
-}
-
-export type administrativeControllerFindByIdResponseSuccess = (administrativeControllerFindByIdResponse200) & {
-  headers: Headers;
-};
-export type administrativeControllerFindByIdResponseError = (administrativeControllerFindByIdResponse404) & {
-  headers: Headers;
-};
-
-export type administrativeControllerFindByIdResponse = (administrativeControllerFindByIdResponseSuccess | administrativeControllerFindByIdResponseError)
-
-export const getAdministrativeControllerFindByIdUrl = (id: string,) => {
-
-
-
-
-  return `/api/v1/users/administrative/${id}`
-}
-
-/**
- * @summary Consultar dados funcionais de um profissional administrativo
- */
-export const administrativeControllerFindById = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<administrativeControllerFindByIdResponse> => {
-
-  return customFetch<administrativeControllerFindByIdResponse>(getAdministrativeControllerFindByIdUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export type clinicControllerCreateResponse201 = {
-  data: ClinicProfileResponseDto
-  status: 201
-}
-
-export type clinicControllerCreateResponse400 = {
-  data: ProblemDetailsDto
-  status: 400
-}
-
-export type clinicControllerCreateResponse409 = {
-  data: ProblemDetailsDto
-  status: 409
-}
-
-export type clinicControllerCreateResponseSuccess = (clinicControllerCreateResponse201) & {
-  headers: Headers;
-};
-export type clinicControllerCreateResponseError = (clinicControllerCreateResponse400 | clinicControllerCreateResponse409) & {
-  headers: Headers;
-};
-
-export type clinicControllerCreateResponse = (clinicControllerCreateResponseSuccess | clinicControllerCreateResponseError)
-
-export const getClinicControllerCreateUrl = () => {
-
-
-
-
-  return `/api/v1/users/clinics`
-}
-
-/**
- * @summary Cadastrar clínica
- */
-export const clinicControllerCreate = async (createClinicUserDto: CreateClinicUserDto, options?: Parameters<typeof customFetch>[1]): Promise<clinicControllerCreateResponse> => {
-
-    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
-    if (!h) return {};
-    if (h instanceof Headers) return Object.fromEntries(h.entries());
-    if (Symbol.iterator in h) {
-      return Object.fromEntries(
-        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
-      );
-    }
-    const headers: Record<string, string | readonly string[]> = {};
-    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
-      if (value !== undefined) headers[name] = value;
-    }
-    return headers;
-  };
-return customFetch<clinicControllerCreateResponse>(getClinicControllerCreateUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
-    body: JSON.stringify(createClinicUserDto)
-  }
-);}
-
-
-
-export type studentControllerFindAllResponse200 = {
-  data: StudentProfileResponseDto[]
-  status: 200
-}
-
-export type studentControllerFindAllResponse401 = {
-  data: ProblemDetailsDto
-  status: 401
-}
-
-export type studentControllerFindAllResponse403 = {
-  data: ProblemDetailsDto
-  status: 403
-}
-
-export type studentControllerFindAllResponseSuccess = (studentControllerFindAllResponse200) & {
-  headers: Headers;
-};
-export type studentControllerFindAllResponseError = (studentControllerFindAllResponse401 | studentControllerFindAllResponse403) & {
-  headers: Headers;
-};
-
-export type studentControllerFindAllResponse = (studentControllerFindAllResponseSuccess | studentControllerFindAllResponseError)
-
-export const getStudentControllerFindAllUrl = () => {
-
-
-
-
-  return `/api/v1/users/students`
-}
-
-/**
- * @summary Listar estudantes e estagiários
- */
-export const studentControllerFindAll = async ( options?: Parameters<typeof customFetch>[1]): Promise<studentControllerFindAllResponse> => {
-
-  return customFetch<studentControllerFindAllResponse>(getStudentControllerFindAllUrl(),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
-
-
-export type studentControllerFindByIdResponse200 = {
-  data: StudentProfileResponseDto
-  status: 200
-}
-
-export type studentControllerFindByIdResponse401 = {
-  data: ProblemDetailsDto
-  status: 401
-}
-
-export type studentControllerFindByIdResponse403 = {
-  data: ProblemDetailsDto
-  status: 403
-}
-
-export type studentControllerFindByIdResponse404 = {
-  data: ProblemDetailsDto
-  status: 404
-}
-
-export type studentControllerFindByIdResponseSuccess = (studentControllerFindByIdResponse200) & {
-  headers: Headers;
-};
-export type studentControllerFindByIdResponseError = (studentControllerFindByIdResponse401 | studentControllerFindByIdResponse403 | studentControllerFindByIdResponse404) & {
-  headers: Headers;
-};
-
-export type studentControllerFindByIdResponse = (studentControllerFindByIdResponseSuccess | studentControllerFindByIdResponseError)
-
-export const getStudentControllerFindByIdUrl = (id: string,) => {
-
-
-
-
-  return `/api/v1/users/students/${id}`
-}
-
-/**
- * @summary Consultar cadastro de estudante ou estagiário
- */
-export const studentControllerFindById = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<studentControllerFindByIdResponse> => {
-
-  return customFetch<studentControllerFindByIdResponse>(getStudentControllerFindByIdUrl(id),
-  {
-    ...options,
-    method: 'GET'
-
-
-  }
-);}
-
 
 
