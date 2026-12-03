@@ -165,9 +165,35 @@ export function AuthLayout() {
           },
           {
             label: 'Prontuário',
-            path: '/records',
+            rootPath: '/records',
             icon: <FileHeart className="h-4 w-4 shrink-0" />,
             badge: null,
+            children: [
+              {
+                label: 'Pacientes',
+                path: '/records/pacientes',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Em atendimento',
+                path: '/records/em-atendimento',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Meus rascunhos',
+                path: '/records/meus-rascunhos',
+                icon: null,
+                badge: null,
+              },
+              {
+                label: 'Resultados pendentes',
+                path: '/records/resultados-pendentes',
+                icon: null,
+                badge: null,
+              },
+            ],
           },
           {
             label: 'Fichas Clínicas',
@@ -376,6 +402,7 @@ export function AuthLayout() {
                   });
 
                   const isExpanded = expandedGroups[item.label] ?? isParentActive;
+                  const submenuId = `submenu-${(item.rootPath ?? item.label).replace(/[^a-z0-9]+/gi, '-')}`;
 
                   return (
                     <div key={item.label} className="space-y-1">
@@ -384,6 +411,8 @@ export function AuthLayout() {
                           if (isCollapsed) toggleSidebar();
                           toggleGroup(item.label, isExpanded);
                         }}
+                        aria-expanded={isExpanded && !isCollapsed}
+                        aria-controls={submenuId}
                         title={isCollapsed ? item.label : undefined}
                         className={`w-full flex items-center justify-between rounded-lg text-sm font-medium transition-colors group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator ${
                           isCollapsed ? 'justify-center h-10 w-10 mx-auto px-0' : 'px-3 py-2'
@@ -416,7 +445,10 @@ export function AuthLayout() {
                       </button>
 
                       {isExpanded && !isCollapsed && (
-                        <div className="ml-1 border-l border-sidebar-line/50 pl-2 space-y-1 mt-1">
+                        <div
+                          id={submenuId}
+                          className="ml-1 border-l border-sidebar-line/50 pl-2 space-y-1 mt-1"
+                        >
                           {item.children!.map((child: NavigationItem) => (
                             <NavLink
                               key={child.path}
