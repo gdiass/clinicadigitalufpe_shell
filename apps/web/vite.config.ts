@@ -116,6 +116,11 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
+      '/api/v1/telehealth': {
+        target: 'http://localhost:5181',
+        rewrite: (path) => path.replace('/api/v1/telehealth', '/api/v1'),
+        changeOrigin: true,
+      },
       //Exemplo de proxy para o MFE de demo
       '/api/v1/demo': {
         target: 'http://localhost:5179',
