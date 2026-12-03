@@ -31,6 +31,7 @@ model Session {
   tokenHash       String      @unique
   userProfileId   String      @db.Uuid
   keycloakSubject String
+  realmRoles      String[]  @default([])
   expiresAt       DateTime
   createdAt       DateTime    @default(now())
   lastUsedAt      DateTime    @default(now())

@@ -23,12 +23,13 @@ describe('SessionService', () => {
   it('persists only a SHA-256 hash for a new opaque token', async () => {
     const prisma = createPrisma(null);
     const service = new SessionService(prisma, config);
-    const result = await service.create({ id: 'user-id', keycloakUserId: 'subject' });
+    const result = await service.create({ id: 'user-id', keycloakUserId: 'subject' }, ['fichas-configurador']);
     const persisted = prisma.session.create.mock.calls[0][0].data;
 
     expect(result.token).toHaveLength(43);
     expect(persisted.tokenHash).toBe(hashSessionToken(result.token));
     expect(persisted.tokenHash).not.toBe(result.token);
+    expect(persisted.realmRoles).toEqual(['fichas-configurador']);
     expect(persisted).not.toHaveProperty('accessToken');
     expect(persisted).not.toHaveProperty('refreshToken');
   });
@@ -56,6 +57,39 @@ describe('SessionService', () => {
     await expect(service.resolve(token)).rejects.toMatchObject({ status: 401 });
     expect(prisma.session.deleteMany).toHaveBeenCalledWith({
       where: { tokenHash: hashSessionToken(token) },
+    });
+  });
+
+  it.each([
+    {
+      role: UserRole.USER,
+      realmRoles: ['user', 'fichas-configurador', 'fichas-preenchimento'],
+      roles: ['CONFIGURADOR', 'PREENCHIMENTO'],
+      permissions: [
+        'TEMPLATE_CREATE', 'TEMPLATE_READ_OWN', 'TEMPLATE_UPDATE', 'TEMPLATE_DELETE',
+        'PRONTUARIO_READ', 'TEMPLATE_READ_PUBLISHED', 'RECORD_READ', 'RECORD_WRITE',
+      ],
+    },
+    { role: UserRole.ADMIN, realmRoles: ['admin'], roles: [], permissions: [] },
+  ])('exposes only assigned module access for $role', async ({ role, realmRoles, roles, permissions }) => {
+    const userProfile = {
+      id: 'user-id',
+      name: 'User',
+      email: 'user@example.test',
+      roleSnapshot: role,
+      isActiveLocal: true,
+    };
+    const prisma = createPrisma({
+      id: 'session-id',
+      userProfileId: userProfile.id,
+      expiresAt: new Date(Date.now() + 60_000),
+      realmRoles,
+      userProfile,
+    });
+    const session = await new SessionService(prisma, config).resolve('opaque-token');
+    expect(session.user).toEqual({
+      id: userProfile.id, name: userProfile.name, email: userProfile.email,
+      role, roles, permissions,
     });
   });
 

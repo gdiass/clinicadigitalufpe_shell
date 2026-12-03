@@ -1,0 +1,1 @@
+ALTER TABLE "sessions" ADD COLUMN "realmRoles" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];

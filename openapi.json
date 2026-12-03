@@ -899,13 +899,34 @@
               "ADMIN"
             ],
             "example": "USER"
+          },
+          "roles": {
+            "example": [
+              "CONFIGURADOR"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "permissions": {
+            "example": [
+              "TEMPLATE_READ_OWN",
+              "TEMPLATE_UPDATE"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [
           "id",
           "name",
           "email",
-          "role"
+          "role",
+          "roles",
+          "permissions"
         ]
       },
       "AuthMeResponseDto": {

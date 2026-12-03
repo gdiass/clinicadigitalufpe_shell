@@ -17,7 +17,10 @@ try {
     roles: {
       realm: [
         { name: 'admin', description: 'Administrador da aplicação' },
-        { name: 'user', description: 'Usuário padrão da aplicação' }
+        { name: 'user', description: 'Usuário padrão da aplicação' },
+        { name: 'fichas-configurador', description: 'Configurador de Fichas Clínicas' },
+        { name: 'fichas-preenchimento', description: 'Preenchimento de Fichas Clínicas' },
+        { name: 'fichas-supervisao', description: 'Supervisão de Fichas Clínicas' }
       ]
     },
     groups: [
