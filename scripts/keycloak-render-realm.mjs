@@ -19,7 +19,10 @@ try {
         { name: 'admin', description: 'Administrador da aplicação' },
         { name: 'user', description: 'Usuário padrão da aplicação' },
         { name: 'profissional', description: 'Profissional de saúde' },
-        { name: 'recepcao', description: 'Recepção da clínica' }
+        { name: 'recepcao', description: 'Recepção da clínica' },
+        { name: 'fichas-configurador', description: 'Configurador de Fichas Clínicas' },
+        { name: 'fichas-preenchimento', description: 'Preenchimento de Fichas Clínicas' },
+        { name: 'fichas-supervisao', description: 'Supervisão de Fichas Clínicas' }
       ]
     },
     groups: [

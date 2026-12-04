@@ -4,6 +4,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { fromKeycloakApplicationRoles } from '../users/user-role';
 import type { OidcIdentity, SafeUserProfile } from './auth.types';
 import { SessionService } from './session.service';
+import { formAccessFromRealmRoles } from './form-access';
 
 @Injectable()
 export class AuthService {
@@ -46,8 +47,8 @@ export class AuthService {
       throw new UnauthorizedException('Acesso não autorizado.');
     }
 
-    const session = await this.sessions.create(profile);
-    return { ...session, user: this.safeProfile(profile) };
+    const session = await this.sessions.create(profile, identity.roles);
+    return { ...session, user: { ...this.safeProfile(profile), ...formAccessFromRealmRoles(identity.roles) } };
   }
 
   private safeProfile(profile: UserProfile): SafeUserProfile {

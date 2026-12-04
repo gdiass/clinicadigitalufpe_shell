@@ -15,6 +15,12 @@ export class SafeUserProfileDto implements SafeUserProfile {
 
   @ApiProperty({ enum: UserRole, example: UserRole.USER })
   role!: UserRole;
+
+  @ApiProperty({ type: [String], example: ['CONFIGURADOR'] })
+  roles?: string[];
+
+  @ApiProperty({ type: [String], example: ['TEMPLATE_READ_OWN', 'TEMPLATE_UPDATE'] })
+  permissions?: string[];
 }
 
 export class AuthMeResponseDto {
