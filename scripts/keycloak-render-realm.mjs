@@ -18,6 +18,8 @@ try {
       realm: [
         { name: 'admin', description: 'Administrador da aplicação' },
         { name: 'user', description: 'Usuário padrão da aplicação' },
+        { name: 'profissional', description: 'Profissional de saúde' },
+        { name: 'recepcao', description: 'Recepção da clínica' },
         { name: 'fichas-configurador', description: 'Configurador de Fichas Clínicas' },
         { name: 'fichas-preenchimento', description: 'Preenchimento de Fichas Clínicas' },
         { name: 'fichas-supervisao', description: 'Supervisão de Fichas Clínicas' }
@@ -25,7 +27,9 @@ try {
     },
     groups: [
       { name: 'admins', realmRoles: ['admin'] },
-      { name: 'users', realmRoles: ['user'] }
+      { name: 'users', realmRoles: ['user'] },
+      { name: 'profissionais', realmRoles: ['profissional'] },
+      { name: 'recepcao', realmRoles: ['recepcao'] }
     ],
     clients: [
       {
@@ -72,7 +76,7 @@ try {
         standardFlowEnabled: false,
         directAccessGrantsEnabled: false,
         serviceAccountsEnabled: true,
-        fullScopeAllowed: false
+        fullScopeAllowed: true
       }
     ],
     users: [

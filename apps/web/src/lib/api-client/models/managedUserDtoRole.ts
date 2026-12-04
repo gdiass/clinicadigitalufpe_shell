@@ -12,6 +12,8 @@ export type ManagedUserDtoRole = typeof ManagedUserDtoRole[keyof typeof ManagedU
 export const ManagedUserDtoRole = {
   USER: 'USER',
   ADMIN: 'ADMIN',
+  PROFISSIONAL: 'PROFISSIONAL',
+  RECEPCAO: 'RECEPCAO',
   CLINICA: 'CLINICA',
   PACIENTE: 'PACIENTE',
   ADMINISTRATIVO: 'ADMINISTRATIVO',

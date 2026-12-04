@@ -896,7 +896,9 @@
             "type": "string",
             "enum": [
               "USER",
-              "ADMIN"
+              "ADMIN",
+              "PROFISSIONAL",
+              "RECEPCAO"
             ],
             "example": "USER"
           },
@@ -959,7 +961,9 @@
             "type": "string",
             "enum": [
               "USER",
-              "ADMIN"
+              "ADMIN",
+              "PROFISSIONAL",
+              "RECEPCAO"
             ],
             "example": "USER"
           },
@@ -1049,7 +1053,9 @@
             "type": "string",
             "enum": [
               "USER",
-              "ADMIN"
+              "ADMIN",
+              "PROFISSIONAL",
+              "RECEPCAO"
             ],
             "example": "USER"
           }
@@ -1092,7 +1098,9 @@
             "type": "string",
             "enum": [
               "USER",
-              "ADMIN"
+              "ADMIN",
+              "PROFISSIONAL",
+              "RECEPCAO"
             ],
             "example": "ADMIN"
           }

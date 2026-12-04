@@ -27,7 +27,7 @@ export class CreateUserDto {
   email!: string;
 
   @ApiProperty({ enum: UserRole, example: UserRole.USER })
-  @IsEnum(UserRole, { message: 'Papel deve ser ADMIN ou USER.' })
+  @IsEnum(UserRole, { message: 'Papel deve ser USER, ADMIN, PROFISSIONAL ou RECEPCAO.' })
   role!: UserRole;
 }
 
@@ -49,7 +49,7 @@ export class UpdateUserDto {
 
   @ApiPropertyOptional({ enum: UserRole, example: UserRole.ADMIN })
   @IsOptional()
-  @IsEnum(UserRole, { message: 'Papel deve ser ADMIN ou USER.' })
+  @IsEnum(UserRole, { message: 'Papel deve ser USER, ADMIN, PROFISSIONAL ou RECEPCAO.' })
   role?: UserRole;
 }
 

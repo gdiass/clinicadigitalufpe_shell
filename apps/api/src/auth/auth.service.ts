@@ -1,6 +1,7 @@
 import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
-import { UserRole, type UserProfile } from '@prisma/client';
+import type { UserProfile } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { fromKeycloakApplicationRoles } from '../users/user-role';
 import type { OidcIdentity, SafeUserProfile } from './auth.types';
 import { SessionService } from './session.service';
 import { formAccessFromRealmRoles } from './form-access';
@@ -26,7 +27,7 @@ export class AuthService {
       throw new ConflictException('A identidade não pôde ser vinculada ao perfil local.');
     }
 
-    const roleSnapshot = identity.roles.includes('admin') ? UserRole.ADMIN : UserRole.USER;
+    const roleSnapshot = fromKeycloakApplicationRoles(identity.roles);
     const profile = await this.prisma.userProfile.upsert({
       where: { keycloakUserId: identity.subject },
       create: {

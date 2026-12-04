@@ -59,6 +59,28 @@ export function AuthLayout() {
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
+  const [pendingConfirmations, setPendingConfirmations] = useState(2);
+
+  useEffect(() => {
+    const updateConfirmationCount = (event: Event) => {
+      const { count } =
+        (event as CustomEvent<{ count: number }>).detail;
+
+      setPendingConfirmations(count);
+    };
+
+    window.addEventListener(
+      'mfe-schedules-confirmation-pending-count',
+      updateConfirmationCount,
+    );
+
+    return () =>
+      window.removeEventListener(
+        'mfe-schedules-confirmation-pending-count',
+        updateConfirmationCount,
+      );
+  }, []);
+
   const navigationGroups: NavigationGroup[] = useMemo(
     () => [
       {
@@ -97,7 +119,9 @@ export function AuthLayout() {
                 label: 'Confirmações',
                 path: '/schedules/confirmations',
                 icon: null,
-                badge: '2',
+                badge: pendingConfirmations > 0
+                  ? pendingConfirmations
+                  : null,
               },
               {
                 label: 'Pacientes',
@@ -237,7 +261,7 @@ export function AuthLayout() {
         ],
       },
     ],
-    [isAdmin]
+    [isAdmin, pendingConfirmations]
   );
 
   const getPageContext = (path: string) => {

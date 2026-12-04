@@ -4,6 +4,8 @@ import { federation } from '@module-federation/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 export default defineConfig({
+    base: '/',
+    appType: 'spa',
     plugins: [
         tailwindcss(),
         react(),
@@ -85,50 +87,38 @@ export default defineConfig({
             // 1. ESPECÍFICO: Desvia chamadas da rota para o servidor do MFE
             '/api/v1/schedules': {
                 target: 'http://localhost:5174',
-                rewrite: (path) => path.replace('/api/v1/schedules', '/api/v1'),
+                rewrite: function (path) { return path.replace('/api/v1/schedules', '/api/v1'); },
                 changeOrigin: true,
                 secure: false,
             },
             '/api/v1/supplies': {
                 target: 'http://localhost:5175',
-                rewrite: (path) => path.replace('/api/v1/supplies', '/api/v1'),
+                rewrite: function (path) { return path.replace('/api/v1/supplies', '/api/v1'); },
                 changeOrigin: true,
                 secure: false,
             },
             '/api/v1/bpa': {
                 target: 'http://localhost:5176',
-                rewrite: (path) => path.replace('/api/v1/bpa', '/api/v1'),
+                rewrite: function (path) { return path.replace('/api/v1/bpa', '/api/v1'); },
                 changeOrigin: true,
                 secure: false,
             },
             '/api/v1/analytics': {
                 target: 'http://localhost:5177',
-                rewrite: (path) => path.replace('/api/v1/analytics', '/api/v1'),
+                rewrite: function (path) { return path.replace('/api/v1/analytics', '/api/v1'); },
                 changeOrigin: true,
                 secure: false,
             },
             '/api/v1/records': {
                 target: 'http://localhost:5178',
-                rewrite: (path) => path.replace('/api/v1/records', '/api/v1'),
-                changeOrigin: true,
-                secure: false,
-            },
-            '/api/v1/templates': {
-                target: 'http://localhost:5180',
-                rewrite: (path) => path.replace('/api/v1/templates', '/api/v1'),
-                changeOrigin: true,
-                secure: false,
-            },
-            '/api/v1/telehealth': {
-                target: 'http://localhost:5181',
-                rewrite: (path) => path.replace('/api/v1/telehealth', '/api/v1'),
+                rewrite: function (path) { return path.replace('/api/v1/records', '/api/v1'); },
                 changeOrigin: true,
                 secure: false,
             },
             //Exemplo de proxy para o MFE de demo
             '/api/v1/demo': {
                 target: 'http://localhost:5179',
-                rewrite: (path) => path.replace('/api/v1/demo', '/api/v1'),
+                rewrite: function (path) { return path.replace('/api/v1/demo', '/api/v1'); },
                 changeOrigin: true,
                 secure: false,
             },
