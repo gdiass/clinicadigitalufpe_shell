@@ -4,7 +4,7 @@ const KEYCLOAK_ROLE_BY_USER_ROLE: Record<UserRole, string> = {
   [UserRole.USER]: 'user',
   [UserRole.ADMIN]: 'admin',
   [UserRole.PROFISSIONAL]: 'profissional',
-  [UserRole.RECEPCAO]: 'recepcao',
+  [UserRole.RECEPCAO]: 'recepcao'
 };
 
 const USER_ROLE_PRIORITY = [
