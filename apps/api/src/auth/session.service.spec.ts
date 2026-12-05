@@ -63,7 +63,7 @@ describe('SessionService', () => {
   it.each([
     {
       role: UserRole.USER,
-      realmRoles: ['user', 'fichas-configurador', 'fichas-preenchimento'],
+      realmRoles: ['user', 'fichas-configurador', 'fichas-preenchimento', 'CLINICA_GESTOR', 'CLINICA_MEDICO_TELESAUDE'],
       roles: ['CONFIGURADOR', 'PREENCHIMENTO'],
       permissions: [
         'TEMPLATE_CREATE', 'TEMPLATE_READ_OWN', 'TEMPLATE_UPDATE', 'TEMPLATE_DELETE',
@@ -89,7 +89,7 @@ describe('SessionService', () => {
     const session = await new SessionService(prisma, config).resolve('opaque-token');
     expect(session.user).toEqual({
       id: userProfile.id, name: userProfile.name, email: userProfile.email,
-      role, roles, permissions,
+      role, roles, realmRoles, permissions,
     });
   });
 
