@@ -1,7 +1,8 @@
 const formRolesByRealmRole = {
-  'fichas-configurador': 'CONFIGURADOR',
-  'fichas-preenchimento': 'PREENCHIMENTO',
-  'fichas-supervisao': 'SUPERVISAO',
+  CLINICA_GESTOR_MODELO: 'CONFIGURADOR',
+  CLINICA_PROFISSIONAL_SAUDE: 'PREENCHIMENTO',
+  CLINICA_ALUNO_SAUDE: 'PREENCHIMENTO',
+  CLINICA_GESTOR: 'SUPERVISAO',
 } as const;
 
 const permissionsByRole = {
@@ -18,8 +19,10 @@ const permissionsByRole = {
 type FormRole = keyof typeof permissionsByRole;
 
 export function formAccessFromRealmRoles(realmRoles: readonly string[]) {
-  const roles = (Object.keys(formRolesByRealmRole) as (keyof typeof formRolesByRealmRole)[])
-    .filter((role) => realmRoles.includes(role))
-    .map((role): FormRole => formRolesByRealmRole[role]);
+  const roles = [...new Set(
+    (Object.keys(formRolesByRealmRole) as (keyof typeof formRolesByRealmRole)[])
+      .filter((role) => realmRoles.includes(role))
+      .map((role): FormRole => formRolesByRealmRole[role]),
+  )];
   return { roles, permissions: [...new Set(roles.flatMap((role) => [...permissionsByRole[role]]))] };
 }

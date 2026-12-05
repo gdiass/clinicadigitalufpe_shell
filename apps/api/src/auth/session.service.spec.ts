@@ -23,13 +23,13 @@ describe('SessionService', () => {
   it('persists only a SHA-256 hash for a new opaque token', async () => {
     const prisma = createPrisma(null);
     const service = new SessionService(prisma, config);
-    const result = await service.create({ id: 'user-id', keycloakUserId: 'subject' }, ['fichas-configurador']);
+    const result = await service.create({ id: 'user-id', keycloakUserId: 'subject' }, ['CLINICA_GESTOR_MODELO']);
     const persisted = prisma.session.create.mock.calls[0][0].data;
 
     expect(result.token).toHaveLength(43);
     expect(persisted.tokenHash).toBe(hashSessionToken(result.token));
     expect(persisted.tokenHash).not.toBe(result.token);
-    expect(persisted.realmRoles).toEqual(['fichas-configurador']);
+    expect(persisted.realmRoles).toEqual(['CLINICA_GESTOR_MODELO']);
     expect(persisted).not.toHaveProperty('accessToken');
     expect(persisted).not.toHaveProperty('refreshToken');
   });
@@ -63,7 +63,7 @@ describe('SessionService', () => {
   it.each([
     {
       role: UserRole.USER,
-      realmRoles: ['user', 'fichas-configurador', 'fichas-preenchimento', 'CLINICA_GESTOR', 'CLINICA_MEDICO_TELESAUDE'],
+      realmRoles: ['user', 'CLINICA_GESTOR_MODELO', 'CLINICA_PROFISSIONAL_SAUDE', 'CLINICA_ALUNO_SAUDE', 'CLINICA_MEDICO_TELESAUDE'],
       roles: ['CONFIGURADOR', 'PREENCHIMENTO'],
       permissions: [
         'TEMPLATE_CREATE', 'TEMPLATE_READ_OWN', 'TEMPLATE_UPDATE', 'TEMPLATE_DELETE',
