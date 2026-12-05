@@ -296,7 +296,7 @@ describe('Keycloak BFF authentication (e2e)', () => {
       .get('/api/v1/auth/callback')
       .query({ code, state })
       .expect(303);
-    expect(callback.headers.location).toBe('http://localhost:5179/demo/tasks?filter=open');
+    expect(callback.headers.location).toBe('http://localhost:5173/demo/tasks?filter=open');
     const sessionCookie = callback.headers['set-cookie'].find((value: string) => value.startsWith('appstart_session='));
     expect(sessionCookie).toContain('HttpOnly');
     expect(sessionCookie).toContain('SameSite=Lax');
@@ -375,7 +375,7 @@ describe('Keycloak BFF authentication (e2e)', () => {
     const regularUser = request.agent(app.getHttpServer());
     await login(regularUser, userIdentity);
     const denied = await regularUser.get('/api/v1/admin/access-check').expect(403);
-    expect(denied.body.statusCode).toBe(403);
+    expect(denied.body.status).toBe(403);
 
     const administrator = request.agent(app.getHttpServer());
     await login(administrator, adminIdentity);
