@@ -159,7 +159,7 @@ class FakeOidcProvider {
   private readonly codes = new Map<string, { nonce: string; challenge: string; identity: FakeIdentity }>();
   origin = '';
   issuer = '';
-  clientId = 'appstart-server';
+  clientId = 'clinicadigital-shell';
 
   async start(): Promise<void> {
     const publicJwk = await exportJWK(this.keyPair.publicKey);
@@ -221,7 +221,7 @@ class FakeOidcProvider {
     const address = this.server.address();
     if (!address || typeof address === 'string') throw new Error('OIDC test server did not start');
     this.origin = `http://127.0.0.1:${address.port}`;
-    this.issuer = `${this.origin}/realms/appstart`;
+    this.issuer = `${this.origin}/realms/clinicadigital`;
   }
 
   issueCode(authorizationLocation: string, identity: FakeIdentity = adminIdentity): { code: string; state: string } {
@@ -258,10 +258,10 @@ describe('Keycloak BFF authentication (e2e)', () => {
       API_BASE_URL: 'http://localhost:3000',
       WEB_BASE_URL: 'http://localhost:5173',
       KEYCLOAK_BASE_URL: provider.origin,
-      KEYCLOAK_REALM: 'appstart',
+      KEYCLOAK_REALM: 'clinicadigital',
       KEYCLOAK_CLIENT_ID: provider.clientId,
       KEYCLOAK_CLIENT_SECRET: 'test-secret',
-      KEYCLOAK_ADMIN_CLIENT_ID: 'appstart-admin',
+      KEYCLOAK_ADMIN_CLIENT_ID: 'clinicadigital-shell-admin',
       KEYCLOAK_ADMIN_CLIENT_SECRET: 'test-admin-secret',
       SESSION_TTL_HOURS: '24',
       SESSION_COOKIE_NAME: 'appstart_session',

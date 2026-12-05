@@ -41,8 +41,8 @@ describe('Headless Direct Login', () => {
     };
 
     config = {
-      issuer: 'http://localhost:8080/realms/appstart',
-      clientId: 'appstart-api',
+      issuer: 'http://localhost:8080/realms/clinicadigital',
+      clientId: 'clinicadigital-shell',
       clientSecret: 'secret',
       callbackUrl: 'http://localhost:3000/api/v1/auth/callback',
       webBaseUrl: 'http://localhost:5173',
