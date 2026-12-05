@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { UserRole } from '@prisma/client';
 import { IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
 import type { SafeUserProfile } from './auth.types';
@@ -18,6 +18,9 @@ export class SafeUserProfileDto implements SafeUserProfile {
 
   @ApiProperty({ type: [String], example: ['CONFIGURADOR'] })
   roles?: string[];
+
+  @ApiPropertyOptional({ type: [String], example: ['CLINICA_GESTOR', 'user'] })
+  realmRoles?: string[];
 
   @ApiProperty({ type: [String], example: ['TEMPLATE_READ_OWN', 'TEMPLATE_UPDATE'] })
   permissions?: string[];

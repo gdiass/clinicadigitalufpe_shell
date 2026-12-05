@@ -13,6 +13,7 @@ export interface SafeUserProfile {
   email: string;
   role: UserRole;
   roles?: string[];
+  realmRoles?: string[];
   permissions?: string[];
 }
 

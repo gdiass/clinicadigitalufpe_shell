@@ -69,6 +69,7 @@ export class SessionService implements OnModuleInit, OnModuleDestroy {
       email: session.userProfile.email,
       role: session.userProfile.roleSnapshot,
       ...formAccessFromRealmRoles(session.realmRoles),
+      realmRoles: session.realmRoles,
     };
     return {
       id: session.id,
