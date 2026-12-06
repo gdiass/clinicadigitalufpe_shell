@@ -47,7 +47,14 @@ export class AuthService {
     }
 
     const session = await this.sessions.create(profile, identity.roles);
-    return { ...session, user: { ...this.safeProfile(profile), ...formAccessFromRealmRoles(identity.roles) } };
+    return {
+      ...session,
+      user: {
+        ...this.safeProfile(profile),
+        ...formAccessFromRealmRoles(identity.roles),
+        realmRoles: identity.roles,
+      },
+    };
   }
 
   private safeProfile(profile: UserProfile): SafeUserProfile {

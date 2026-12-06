@@ -909,6 +909,16 @@
               "type": "string"
             }
           },
+          "realmRoles": {
+            "example": [
+              "CLINICA_GESTOR",
+              "user"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "permissions": {
             "example": [
               "TEMPLATE_READ_OWN",

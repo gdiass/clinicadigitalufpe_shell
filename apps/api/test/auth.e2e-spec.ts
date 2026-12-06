@@ -159,7 +159,7 @@ class FakeOidcProvider {
   private readonly codes = new Map<string, { nonce: string; challenge: string; identity: FakeIdentity }>();
   origin = '';
   issuer = '';
-  clientId = 'appstart-server';
+  clientId = 'clinicadigital-shell';
 
   async start(): Promise<void> {
     const publicJwk = await exportJWK(this.keyPair.publicKey);
@@ -221,7 +221,7 @@ class FakeOidcProvider {
     const address = this.server.address();
     if (!address || typeof address === 'string') throw new Error('OIDC test server did not start');
     this.origin = `http://127.0.0.1:${address.port}`;
-    this.issuer = `${this.origin}/realms/appstart`;
+    this.issuer = `${this.origin}/realms/clinicadigital`;
   }
 
   issueCode(authorizationLocation: string, identity: FakeIdentity = adminIdentity): { code: string; state: string } {
@@ -258,10 +258,10 @@ describe('Keycloak BFF authentication (e2e)', () => {
       API_BASE_URL: 'http://localhost:3000',
       WEB_BASE_URL: 'http://localhost:5173',
       KEYCLOAK_BASE_URL: provider.origin,
-      KEYCLOAK_REALM: 'appstart',
+      KEYCLOAK_REALM: 'clinicadigital',
       KEYCLOAK_CLIENT_ID: provider.clientId,
       KEYCLOAK_CLIENT_SECRET: 'test-secret',
-      KEYCLOAK_ADMIN_CLIENT_ID: 'appstart-admin',
+      KEYCLOAK_ADMIN_CLIENT_ID: 'clinicadigital-shell-admin',
       KEYCLOAK_ADMIN_CLIENT_SECRET: 'test-admin-secret',
       SESSION_TTL_HOURS: '24',
       SESSION_COOKIE_NAME: 'appstart_session',
@@ -296,7 +296,7 @@ describe('Keycloak BFF authentication (e2e)', () => {
       .get('/api/v1/auth/callback')
       .query({ code, state })
       .expect(303);
-    expect(callback.headers.location).toBe('http://localhost:5179/demo/tasks?filter=open');
+    expect(callback.headers.location).toBe('http://localhost:5173/demo/tasks?filter=open');
     const sessionCookie = callback.headers['set-cookie'].find((value: string) => value.startsWith('appstart_session='));
     expect(sessionCookie).toContain('HttpOnly');
     expect(sessionCookie).toContain('SameSite=Lax');
@@ -375,7 +375,7 @@ describe('Keycloak BFF authentication (e2e)', () => {
     const regularUser = request.agent(app.getHttpServer());
     await login(regularUser, userIdentity);
     const denied = await regularUser.get('/api/v1/admin/access-check').expect(403);
-    expect(denied.body.statusCode).toBe(403);
+    expect(denied.body.status).toBe(403);
 
     const administrator = request.agent(app.getHttpServer());
     await login(administrator, adminIdentity);
