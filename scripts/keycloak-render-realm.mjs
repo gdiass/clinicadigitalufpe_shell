@@ -12,15 +12,25 @@ try {
   const realm = {
     realm: env.KEYCLOAK_REALM,
     enabled: true,
-    displayName: 'AppStart',
+    displayName: 'Clínica Digital',
     passwordPolicy: `length(${env.KEYCLOAK_PASSWORD_MIN_LENGTH})`,
     roles: {
       realm: [
-        { name: 'admin', description: 'Administrador da aplicação' },
-        { name: 'user', description: 'Usuário padrão da aplicação' },
-        { name: 'fichas-configurador', description: 'Configurador de Fichas Clínicas' },
-        { name: 'fichas-preenchimento', description: 'Preenchimento de Fichas Clínicas' },
-        { name: 'fichas-supervisao', description: 'Supervisão de Fichas Clínicas' }
+        { name: 'admin', description: 'Plataforma: administrador técnico do portal. O shell expõe como role=ADMIN e libera a tela de usuários.' },
+        { name: 'user', description: 'Plataforma: usuário autenticado. O shell expõe como role=USER. Todo usuário tem este cargo.' },
+        { name: 'NUTES_GESTOR', description: 'NUTES: gestor do núcleo. Audita os analistas e vê todas as métricas de todas as clínicas.' },
+        { name: 'NUTES_ANALISTA_ESTOQUE', description: 'NUTES: vê o estoque de todas as clínicas.' },
+        { name: 'NUTES_ANALISTA_FINANCAS', description: 'NUTES: administração e faturamento (BPA). Analisa as finanças de todas as clínicas.' },
+        { name: 'NUTES_ANALISTA_CADASTRO', description: 'NUTES: vê todos os cadastros e conflitos de cadastro de todas as clínicas.' },
+        { name: 'CLINICA_GESTOR', description: 'Clínica: aprova e desativa usuários; audita, aprova e cria fichas; define os médicos que podem iniciar teleatendimento; cadastra insumos, categorias e pacotes, opera o estoque, trata recebimentos e consulta relatórios.' },
+        { name: 'CLINICA_ESTAGIARIO_ADM', description: 'Clínica: cadastra novos usuários (estagiários, funcionários) que ficam aguardando aprovação do gestor.' },
+        { name: 'CLINICA_GESTOR_MODELO', description: 'Clínica: coordenação da clínica. Cria modelos de ficha.' },
+        { name: 'CLINICA_OPERADOR_ESTOQUE', description: 'Clínica: opera o estoque (entradas, saídas, devoluções, recebimentos).' },
+        { name: 'CLINICA_FINANCEIRO_ESTOQUE', description: 'Clínica: consulta métricas financeiras do estoque.' },
+        { name: 'CLINICA_PROFISSIONAL_SAUDE', description: 'Clínica: médico ou enfermeiro. Preenche fichas.' },
+        { name: 'CLINICA_ALUNO_SAUDE', description: 'Clínica: aluno da área de saúde. Preenche fichas.' },
+        { name: 'CLINICA_MEDICO', description: 'Clínica: no prontuário, acessa e altera dados do paciente e acessa o histórico.' },
+        { name: 'CLINICA_MEDICO_TELESAUDE', description: 'Clínica: inicia teleconsultas e vê as próprias consultas marcadas.' }
       ]
     },
     groups: [
@@ -30,7 +40,7 @@ try {
     clients: [
       {
         clientId: env.KEYCLOAK_CLIENT_ID,
-        name: 'AppStart Server',
+        name: 'Shell do portal (BFF)',
         enabled: true,
         protocol: 'openid-connect',
         publicClient: false,
@@ -64,7 +74,7 @@ try {
       },
       {
         clientId: env.KEYCLOAK_ADMIN_CLIENT_ID,
-        name: 'AppStart User Administration',
+        name: 'Shell do portal (gestão de usuários)',
         enabled: true,
         protocol: 'openid-connect',
         publicClient: false,
@@ -90,7 +100,7 @@ try {
         enabled: true,
         emailVerified: true,
         firstName: env.DEV_ADMIN_NAME,
-        lastName: 'AppStart',
+        lastName: 'Clínica Digital',
         realmRoles: ['admin'],
         groups: ['/admins'],
         credentials: [
@@ -107,8 +117,8 @@ try {
         enabled: true,
         emailVerified: true,
         firstName: env.DEV_USER_NAME,
-        lastName: 'AppStart',
-        realmRoles: ['user'],
+        lastName: 'Clínica Digital',
+        realmRoles: ['user', 'CLINICA_PROFISSIONAL_SAUDE'],
         groups: ['/users'],
         credentials: [
           {
