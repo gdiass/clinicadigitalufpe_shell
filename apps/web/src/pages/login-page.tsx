@@ -10,7 +10,6 @@ import {
   EyeOff,
   KeyRound,
   Lock,
-  ShieldCheck,
   Sparkles,
   User,
 } from 'lucide-react';
@@ -20,6 +19,24 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { FormField } from '../components/ui/form-field';
 import { Input } from '../components/ui/input';
 import { ThemeToggle } from '../components/ui/theme-toggle';
+
+const TEST_PASSWORD = 'ClinDig@2026!';
+
+const TEST_USERS = [
+  { email: 'nutes.gestor@clindig.local', role: 'NUTES_GESTOR' },
+  { email: 'nutes.analista.estoque@clindig.local', role: 'NUTES_ANALISTA_ESTOQUE' },
+  { email: 'nutes.analista.financas@clindig.local', role: 'NUTES_ANALISTA_FINANCAS' },
+  { email: 'nutes.analista.cadastro@clindig.local', role: 'NUTES_ANALISTA_CADASTRO' },
+  { email: 'clinica.gestor@clindig.local', role: 'CLINICA_GESTOR' },
+  { email: 'clinica.estagiario.adm@clindig.local', role: 'CLINICA_ESTAGIARIO_ADM' },
+  { email: 'clinica.gestor.modelo@clindig.local', role: 'CLINICA_GESTOR_MODELO' },
+  { email: 'clinica.operador.estoque@clindig.local', role: 'CLINICA_OPERADOR_ESTOQUE' },
+  { email: 'clinica.financeiro.estoque@clindig.local', role: 'CLINICA_FINANCEIRO_ESTOQUE' },
+  { email: 'clinica.profissional.saude@clindig.local', role: 'CLINICA_PROFISSIONAL_SAUDE' },
+  { email: 'clinica.aluno.saude@clindig.local', role: 'CLINICA_ALUNO_SAUDE' },
+  { email: 'clinica.medico@clindig.local', role: 'CLINICA_MEDICO' },
+  { email: 'clinica.medico.telesaude@clindig.local', role: 'CLINICA_MEDICO_TELESAUDE' },
+];
 
 const loginSchema = z.object({
   username: z.string().min(1, 'Informe seu usuário ou e-mail.').max(254),
@@ -37,8 +54,6 @@ export function LoginPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const returnTo = searchParams.get('returnTo') || '/';
-  const ADMIN_EMAIL = import.meta.env.VITE_DEV_ADMIN_EMAIL || 'admin@appstart.local';
-  const USER_EMAIL = import.meta.env.VITE_DEV_USER_EMAIL || 'user@appstart.local';
 
   const {
     register,
@@ -68,9 +83,9 @@ export function LoginPage() {
     }
   };
 
-  const autofillCredentials = (username: string, pass: string) => {
-    setValue('username', username, { shouldValidate: true });
-    setValue('password', pass, { shouldValidate: true });
+  const fillTestUser = (email: string) => {
+    setValue('username', email, { shouldValidate: true });
+    setValue('password', TEST_PASSWORD, { shouldValidate: true });
     setErrorMessage(null);
   };
 
@@ -130,7 +145,7 @@ export function LoginPage() {
                     id="username"
                     type="text"
                     autoComplete="username"
-                    placeholder={`ex: ${ADMIN_EMAIL}`}
+                    placeholder="ex: nome@exemplo.com"
                     className="pl-9 h-10 text-sm"
                     {...register('username')}
                   />
@@ -179,47 +194,28 @@ export function LoginPage() {
             </form>
           </CardContent>
 
-          {/* Clickable Quick Autofill Hints */}
+          {/* Usuários de teste (fase de testes; remover antes da produção) */}
           <CardFooter className="flex flex-col space-y-2 border-t border-line dark:border-line/80 p-4 text-center text-xs text-muted dark:text-muted bg-surface-muted/40 dark:bg-surface-muted/30">
             <div className="flex items-center justify-center gap-1 font-medium text-body dark:text-muted text-[11px]">
               <Sparkles className="h-3 w-3 text-brand-text" />
-              <span>Clique para preencher as credenciais padrão de dev:</span>
+              <span>Usuários de teste. Clique para preencher e-mail e senha:</span>
             </div>
-            <div className="grid grid-cols-2 gap-2 w-full pt-1">
-              <button
-                type="button"
-                onClick={() => autofillCredentials(ADMIN_EMAIL, 'ChangeMe123456!')}
-                className="p-2.5 rounded-lg bg-white dark:bg-surface-muted border border-line dark:border-line hover:border-focus-ring dark:hover:border-focus-ring text-left transition-all cursor-pointer group shadow-2xs hover:shadow-xs"
-              >
-                <span className="flex items-center gap-1.5 font-bold text-heading dark:text-body text-[11px] group-hover:text-brand-text dark:group-hover:text-brand-text">
-                  <ShieldCheck className="h-3.5 w-3.5 text-brand-text dark:text-brand-text shrink-0" />
-                  <span>Administrador</span>
-                </span>
-                <span className="text-[10px] text-muted dark:text-muted block truncate mt-0.5">
-                  {ADMIN_EMAIL}
-                </span>
-                <code className="text-[9px] text-brand-text dark:text-brand-text font-mono block mt-0.5">
-                  ChangeMe123456!
-                </code>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => autofillCredentials(USER_EMAIL, 'ChangeMe123456!')}
-                className="p-2.5 rounded-lg bg-white dark:bg-surface-muted border border-line dark:border-line hover:border-focus-ring dark:hover:border-focus-ring text-left transition-all cursor-pointer group shadow-2xs hover:shadow-xs"
-              >
-                <span className="flex items-center gap-1.5 font-bold text-heading dark:text-body text-[11px] group-hover:text-brand-text dark:group-hover:text-brand-text">
-                  <User className="h-3.5 w-3.5 text-muted shrink-0" />
-                  <span>Usuário</span>
-                </span>
-                <span className="text-[10px] text-muted dark:text-muted block truncate mt-0.5">
-                  {USER_EMAIL}
-                </span>
-                <code className="text-[9px] text-brand-text dark:text-brand-text font-mono block mt-0.5">
-                  ChangeMe123456!
-                </code>
-              </button>
-            </div>
+            <ul className="grid grid-cols-1 gap-1.5 w-full max-h-48 overflow-y-auto pt-1 pr-1">
+              {TEST_USERS.map(({ email, role }) => (
+                <li key={email}>
+                  <button
+                    type="button"
+                    onClick={() => fillTestUser(email)}
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-surface-muted border border-line dark:border-line hover:border-focus-ring dark:hover:border-focus-ring text-left transition-all cursor-pointer group"
+                  >
+                    <span className="block font-bold text-heading dark:text-body text-[11px] group-hover:text-brand-text dark:group-hover:text-brand-text">
+                      {role}
+                    </span>
+                    <span className="block text-[10px] text-muted dark:text-muted truncate">{email}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </CardFooter>
         </Card>
       </div>
