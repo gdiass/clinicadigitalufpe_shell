@@ -6,6 +6,7 @@ export interface AuthConfig {
   apiBaseUrl: string;
   webBaseUrl: string;
   keycloakBaseUrl: string;
+  keycloakInternalUrl: string;
   realm: string;
   issuer: string;
   clientId: string;
@@ -51,6 +52,16 @@ function baseUrl(value: string, name: string): string {
   return parsed.toString().replace(/\/$/, '');
 }
 
+/** Troca a URL pública do Keycloak pela interna em chamadas servidor→Keycloak. */
+export function toInternalUrl(
+  config: Pick<AuthConfig, 'keycloakBaseUrl' | 'keycloakInternalUrl'>,
+  url: string,
+): string {
+  return url.startsWith(config.keycloakBaseUrl)
+    ? config.keycloakInternalUrl + url.slice(config.keycloakBaseUrl.length)
+    : url;
+}
+
 export function createAuthConfig(env: NodeJS.ProcessEnv = process.env): AuthConfig {
   const nodeEnvValue = env.NODE_ENV ?? 'development';
   if (!['development', 'test', 'production'].includes(nodeEnvValue)) {
@@ -61,6 +72,9 @@ export function createAuthConfig(env: NodeJS.ProcessEnv = process.env): AuthConf
   const webPort = integer(required(env, 'WEB_PORT'), 'WEB_PORT', 1, 65_535);
   const keycloakPort = env.KEYCLOAK_PORT ? integer(env.KEYCLOAK_PORT, 'KEYCLOAK_PORT', 1, 65_535) : 8080;
   const keycloakBaseUrl = baseUrl(env.KEYCLOAK_BASE_URL ?? `http://localhost:${keycloakPort}`, 'KEYCLOAK_BASE_URL');
+  const keycloakInternalUrl = env.KEYCLOAK_INTERNAL_URL?.trim()
+    ? baseUrl(env.KEYCLOAK_INTERNAL_URL, 'KEYCLOAK_INTERNAL_URL')
+    : keycloakBaseUrl;
   const apiBase = baseUrl(env.API_BASE_URL ?? `http://localhost:${apiPort}`, 'API_BASE_URL');
   const webBase = baseUrl(env.WEB_BASE_URL ?? `http://localhost:${webPort}`, 'WEB_BASE_URL');
   const realm = required(env, 'KEYCLOAK_REALM');
@@ -94,6 +108,7 @@ export function createAuthConfig(env: NodeJS.ProcessEnv = process.env): AuthConf
     apiBaseUrl: apiBase,
     webBaseUrl: webBase,
     keycloakBaseUrl,
+    keycloakInternalUrl,
     realm,
     issuer,
     clientId,
