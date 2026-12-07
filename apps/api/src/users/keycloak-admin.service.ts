@@ -7,7 +7,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import type { UserRole } from '@prisma/client';
-import { AUTH_CONFIG, type AuthConfig } from '../config/auth.config';
+import { AUTH_CONFIG, toInternalUrl, type AuthConfig } from '../config/auth.config';
 
 interface KeycloakUserRepresentation {
   id: string;
@@ -164,7 +164,7 @@ export class KeycloakAdminService {
     let response: Response;
     try {
       response = await fetch(
-        `${this.config.keycloakBaseUrl}/admin/realms/${encodeURIComponent(this.config.realm)}${path}`,
+        `${this.config.keycloakInternalUrl}/admin/realms/${encodeURIComponent(this.config.realm)}${path}`,
         {
           ...init,
           signal: AbortSignal.timeout(5_000),
@@ -194,7 +194,7 @@ export class KeycloakAdminService {
 
     let response: Response;
     try {
-      response = await fetch(`${this.config.issuer}/protocol/openid-connect/token`, {
+      response = await fetch(toInternalUrl(this.config, `${this.config.issuer}/protocol/openid-connect/token`), {
         method: 'POST',
         signal: AbortSignal.timeout(5_000),
         headers: { 'content-type': 'application/x-www-form-urlencoded' },

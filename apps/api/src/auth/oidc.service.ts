@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from 'jose';
-import { AUTH_CONFIG, type AuthConfig } from '../config/auth.config';
+import { AUTH_CONFIG, toInternalUrl, type AuthConfig } from '../config/auth.config';
 import type { OidcIdentity } from './auth.types';
 
 interface OidcDiscovery {
@@ -119,7 +119,7 @@ export class OidcService {
     }
 
     const discovery = await this.discovery();
-    const response = await this.fetchWithTimeout(discovery.token_endpoint, {
+    const response = await this.fetchWithTimeout(toInternalUrl(this.config, discovery.token_endpoint), {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
@@ -190,7 +190,7 @@ export class OidcService {
       bodyParams.set('client_secret', this.config.clientSecret);
     }
 
-    const response = await this.fetchWithTimeout(discovery.token_endpoint, {
+    const response = await this.fetchWithTimeout(toInternalUrl(this.config, discovery.token_endpoint), {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: bodyParams,
@@ -267,7 +267,7 @@ export class OidcService {
   }
 
   private async loadDiscovery(): Promise<OidcDiscovery> {
-    const response = await this.fetchWithTimeout(`${this.config.issuer}/.well-known/openid-configuration`);
+    const response = await this.fetchWithTimeout(toInternalUrl(this.config, `${this.config.issuer}/.well-known/openid-configuration`));
     if (!response.ok) throw new ServiceUnavailableException('Keycloak indisponível para discovery OIDC.');
     const value = (await response.json()) as Partial<OidcDiscovery>;
     
@@ -292,7 +292,7 @@ export class OidcService {
   private remoteJwks(uri: string): ReturnType<typeof createRemoteJWKSet> {
     if (!this.jwks || this.jwksUri !== uri) {
       this.jwksUri = uri;
-      this.jwks = createRemoteJWKSet(new URL(uri), { timeoutDuration: 5_000 });
+      this.jwks = createRemoteJWKSet(new URL(toInternalUrl(this.config, uri)),{ timeoutDuration: 5_000 });
     }
     return this.jwks;
   }
