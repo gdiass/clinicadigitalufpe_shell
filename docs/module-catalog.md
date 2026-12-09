@@ -42,6 +42,27 @@ integração entre módulos; ele não deve copiar regras de negócio dos MFEs.
 O módulo Exemplo Tarefas permanece neste repositório como referência
 pedagógica e técnica para novos times.
 
+## Acesso aos menus dos módulos
+
+O Shell consulta `role`, `roles` e `realmRoles` de `/api/v1/auth/me` para exibir
+somente os módulos atribuídos ao usuário. Itens de uso geral, como Início, Meu
+Perfil e Tarefas, continuam disponíveis a todo usuário autenticado.
+
+| Entrada | Cargos admitidos |
+| --- | --- |
+| Fluxo assistencial — Agenda | `PROFISSIONAL`, `CLINICA_MEDICO`, `CLINICA_PROFISSIONAL_SAUDE`, `CLINICA_MEDICO_TELESAUDE`, `CLINICA_ALUNO_SAUDE`, `RECEPCAO`, `CLINICA_RECEPCAO`, `CLINICA_ESTAGIARIO_ADM`, `CLINICA_GESTOR`, `NUTES_GESTOR` |
+| Fluxo assistencial — Novo agendamento, Confirmações, Pacientes e E-mails enviados | `RECEPCAO`, `CLINICA_RECEPCAO`, `CLINICA_ESTAGIARIO_ADM`, `CLINICA_GESTOR`, `NUTES_GESTOR` |
+| Estoque e insumos | `NUTES_GESTOR`, `NUTES_ANALISTA_ESTOQUE`, `CLINICA_GESTOR`, `CLINICA_OPERADOR_ESTOQUE`, `CLINICA_FINANCEIRO_ESTOQUE` |
+| Produção e BPA | `NUTES_GESTOR`, `NUTES_ANALISTA_FINANCAS`, `CLINICA_GESTOR` |
+| Gestão e indicadores | `NUTES_GESTOR`, `NUTES_ANALISTA_ESTOQUE`, `NUTES_ANALISTA_FINANCAS`, `CLINICA_GESTOR`, `CLINICA_FINANCEIRO_ESTOQUE` |
+| Prontuário | `CLINICA_GESTOR`, `CLINICA_PROFISSIONAL_SAUDE`, `CLINICA_ALUNO_SAUDE`, `CLINICA_MEDICO`, `CLINICA_MEDICO_TELESAUDE` |
+| Fichas Clínicas | `CLINICA_GESTOR_MODELO`, `CLINICA_PROFISSIONAL_SAUDE`, `CLINICA_ALUNO_SAUDE`, `CLINICA_GESTOR` e os perfis derivados `CONFIGURADOR`, `PREENCHIMENTO`, `SUPERVISAO` |
+| Telessaúde | `CLINICA_GESTOR`, `CLINICA_MEDICO_TELESAUDE` |
+| Usuários | Papel global `ADMIN` |
+
+O filtro do menu melhora a navegação, mas não substitui as autorizações das APIs
+de cada MFE.
+
 ## Regras de integração
 
 - O Shell deve consumir apenas os contratos e pontos de integração publicados

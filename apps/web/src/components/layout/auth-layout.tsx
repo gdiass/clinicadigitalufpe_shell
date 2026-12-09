@@ -34,12 +34,50 @@ interface NavigationItem {
   rootPath?: string;
   icon?: ReactNode;
   badge?: string | number | null;
+  roles?: readonly string[];
   children?: NavigationItem[];
 }
 
 interface NavigationGroup {
   heading: string;
   items: NavigationItem[];
+}
+
+const AGENDA_PROFESSIONAL_ROLES = [
+  'CLINICA_MEDICO',
+  'CLINICA_PROFISSIONAL_SAUDE',
+  'CLINICA_MEDICO_TELESAUDE',
+  'CLINICA_ALUNO_SAUDE',
+  'PROFISSIONAL',
+] as const;
+
+const AGENDA_RECEPTION_ROLES = [
+  'CLINICA_RECEPCAO',
+  'CLINICA_ESTAGIARIO_ADM',
+  'CLINICA_GESTOR',
+  'NUTES_GESTOR',
+  'RECEPCAO',
+] as const;
+
+function filterNavigationItems(
+  items: NavigationItem[],
+  userRoles: ReadonlySet<string>,
+): NavigationItem[] {
+  return items.flatMap((item) => {
+    if (item.roles && !item.roles.some((role) => userRoles.has(role.toUpperCase()))) {
+      return [];
+    }
+
+    const children = item.children
+      ? filterNavigationItems(item.children, userRoles)
+      : undefined;
+
+    if (item.children && children?.length === 0) {
+      return [];
+    }
+
+    return [{ ...item, ...(children ? { children } : {}) }];
+  });
 }
 
 export function AuthLayout() {
@@ -59,9 +97,38 @@ export function AuthLayout() {
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
+  const userRoles = useMemo(
+    () => {
+      const normalizedRoles = new Set(
+        [user?.role, ...(user?.realmRoles ?? []), ...(user?.roles ?? [])]
+          .filter((role): role is string => typeof role === 'string')
+          .map((role) => role.trim().toUpperCase())
+          .filter(Boolean),
+      );
+      const isAgendaProfessional = AGENDA_PROFESSIONAL_ROLES.some((role) =>
+        normalizedRoles.has(role),
+      );
+      const isAgendaReception = AGENDA_RECEPTION_ROLES.some((role) =>
+        normalizedRoles.has(role),
+      );
+
+      normalizedRoles.delete('PROFISSIONAL');
+      normalizedRoles.delete('RECEPCAO');
+      if (isAgendaProfessional) {
+        normalizedRoles.add('PROFISSIONAL');
+      } else if (isAgendaReception) {
+        normalizedRoles.add('RECEPCAO');
+      }
+
+      return normalizedRoles;
+    },
+    [user],
+  );
+
   const navigationGroups: NavigationGroup[] = useMemo(
-    () => [
-      {
+    () => {
+      const groups: NavigationGroup[] = [
+        {
         heading: 'Visão Geral',
         items: [
           {
@@ -80,36 +147,42 @@ export function AuthLayout() {
             rootPath: '/schedules',
             icon: <Notebook className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: [...AGENDA_PROFESSIONAL_ROLES, ...AGENDA_RECEPTION_ROLES],
             children: [
               {
                 label: 'Agenda',
                 path: '/schedules/home',
                 icon: null,
                 badge: null,
+                roles: [...AGENDA_PROFESSIONAL_ROLES, ...AGENDA_RECEPTION_ROLES],
               },
               {
                 label: 'Novo agendamento',
                 path: '/schedules/new',
                 icon: null,
                 badge: null,
+                roles: ['RECEPCAO'],
               },
               {
                 label: 'Confirmações',
                 path: '/schedules/confirmations',
                 icon: null,
                 badge: '2',
+                roles: ['RECEPCAO'],
               },
               {
                 label: 'Pacientes',
                 path: '/schedules/patients',
                 icon: null,
                 badge: null,
+                roles: ['RECEPCAO'],
               },
               {
                 label: 'E-mails enviados',
                 path: '/schedules/emails',
                 icon: null,
                 badge: null,
+                roles: ['RECEPCAO'],
               },
             ],
           },
@@ -118,12 +191,20 @@ export function AuthLayout() {
             path: '/supplies',
             icon: <Archive className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: [
+              'NUTES_GESTOR',
+              'NUTES_ANALISTA_ESTOQUE',
+              'CLINICA_GESTOR',
+              'CLINICA_OPERADOR_ESTOQUE',
+              'CLINICA_FINANCEIRO_ESTOQUE',
+            ],
           },
           {
             label: 'Produção e BPA',
             rootPath: '/bpa',
             icon: <ClipboardPlus className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: ['NUTES_GESTOR', 'NUTES_ANALISTA_FINANCAS', 'CLINICA_GESTOR'],
             children: [
               {
                 label: 'Dashboard',
@@ -162,12 +243,26 @@ export function AuthLayout() {
             path: '/analytics',
             icon: <ChartNoAxesCombined className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: [
+              'NUTES_GESTOR',
+              'NUTES_ANALISTA_ESTOQUE',
+              'NUTES_ANALISTA_FINANCAS',
+              'CLINICA_GESTOR',
+              'CLINICA_FINANCEIRO_ESTOQUE',
+            ],
           },
           {
             label: 'Prontuário',
             rootPath: '/records',
             icon: <FileHeart className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: [
+              'CLINICA_GESTOR',
+              'CLINICA_PROFISSIONAL_SAUDE',
+              'CLINICA_ALUNO_SAUDE',
+              'CLINICA_MEDICO',
+              'CLINICA_MEDICO_TELESAUDE',
+            ],
             children: [
               {
                 label: 'Pacientes',
@@ -200,16 +295,26 @@ export function AuthLayout() {
             path: '/templates',
             icon: <ClipboardList className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: [
+              'CLINICA_GESTOR_MODELO',
+              'CLINICA_PROFISSIONAL_SAUDE',
+              'CLINICA_ALUNO_SAUDE',
+              'CLINICA_GESTOR',
+              'CONFIGURADOR',
+              'PREENCHIMENTO',
+              'SUPERVISAO',
+            ],
           },
           {
             label: 'Telessaúde',
             path: '/telehealth',
             icon: <Headset className="h-4 w-4 shrink-0" />,
             badge: null,
+            roles: ['CLINICA_GESTOR', 'CLINICA_MEDICO_TELESAUDE'],
           },
           {
-            label: 'Tarefas (Demo)',
-            path: '/demo',
+            label: 'Tarefas',
+            path: '/tasks',
             icon: <ListTodo className="h-4 w-4 shrink-0" />,
             badge: 'Ref',
           },
@@ -235,9 +340,15 @@ export function AuthLayout() {
             badge: null,
           },
         ],
-      },
-    ],
-    [isAdmin]
+        },
+      ];
+
+      return groups.map((group) => ({
+        ...group,
+        items: filterNavigationItems(group.items, userRoles),
+      }));
+    },
+    [isAdmin, userRoles]
   );
 
   const getPageContext = (path: string) => {
