@@ -14,7 +14,7 @@ export default defineConfig({
       'recordsMfe/App': resolve(import.meta.dirname, './src/test-mocks/records-mfe.tsx'),
       'templatesMfe/App': resolve(import.meta.dirname, './src/test-mocks/templates-mfe.tsx'),
       'telehealthMfe/App': resolve(import.meta.dirname, './src/test-mocks/telehealth-mfe.tsx'),
-      'demoMfe/App': resolve(import.meta.dirname, './src/test-mocks/demo-mfe.tsx'),
+      'tasksMfe/App': resolve(import.meta.dirname, './src/test-mocks/tasks-mfe.tsx'),
     },
   },
   test: {

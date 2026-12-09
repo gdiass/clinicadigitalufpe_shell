@@ -33,7 +33,7 @@ declare module 'telehealthMfe/App' {
   export const App: ComponentType<unknown>;
 }
 
-declare module 'demoMfe/App' {
+declare module 'tasksMfe/App' {
   import type { ComponentType } from 'react';
   export const App: ComponentType<unknown>;
 }
