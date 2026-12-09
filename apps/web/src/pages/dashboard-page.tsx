@@ -73,7 +73,7 @@ export function DashboardPage() {
         title={`Olá, ${user?.name || 'Desenvolvedor'}!`}
         subtitle="Tudo pronto na sua aplicação. Esta baseline está configurada com autenticação federada OIDC headless, sessões opacas seguras e contrato OpenAPI sincronizado."
       >
-        <Link to="/demo/tasks">
+        <Link to="/tasks">
           <Button size="sm" className="gap-2 shadow-xs">
             <Plus className="h-4 w-4" />
             Nova Tarefa

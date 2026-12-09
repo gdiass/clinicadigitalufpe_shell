@@ -17,7 +17,7 @@ describe('authentication security invariants', () => {
     ['https://evil.test', '/'],
     ['//evil.test/path', '/'],
     ['/\\evil.test', '/'],
-    ['/demo/tasks?status=open', '/demo/tasks?status=open'],
+    ['/tasks?status=open', '/tasks?status=open'],
   ])('normalizes return target %s', (input, expected) => {
     expect(safeInternalPath(input)).toBe(expected);
   });

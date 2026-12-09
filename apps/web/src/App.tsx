@@ -20,7 +20,7 @@ import { AnalyticsMfe } from './components/mfe/analytics-mfe';
 import { RecordsMfe } from './components/mfe/records-mfe';
 import { TemplatesMfe } from './components/mfe/templates-mfe';
 import { TelehealthMfe } from './components/mfe/telehealth-mfe';
-import { DemoMfe } from './components/mfe/demo-mfe';
+import { TasksMfe } from './components/mfe/tasks-mfe';
 
 const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -72,7 +72,7 @@ export function App() {
                 <Route path="/records/*" element={<RecordsMfe />} />
                 <Route path="/templates/*" element={<TemplatesMfe />} />
                 <Route path="/telehealth/*" element={<TelehealthMfe />} />
-                <Route path="/demo/*" element={<DemoMfe />} />
+                <Route path="/tasks/*" element={<TasksMfe />} />
                 <Route path="/profile" element={<ProfilePage />} />
                 <Route
                   path="/users"

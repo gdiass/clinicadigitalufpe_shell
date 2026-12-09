@@ -14,7 +14,7 @@ const remoteModules = [
   { name: 'recordsMfe', route: 'records', port: 5178 },
   { name: 'templatesMfe', route: 'templates', port: 5180 },
   { name: 'telehealthMfe', route: 'telehealth', port: 5181 },
-  { name: 'demoMfe', route: 'demo', port: 5179 },
+  { name: 'tasksMfe', route: 'tasks', port: 5179 },
 ];
 
 const moduleApiProxy = Object.fromEntries(
@@ -22,7 +22,10 @@ const moduleApiProxy = Object.fromEntries(
     `/api/v1/${route}`,
     {
       target: `http://localhost:${port}`,
-      rewrite: (path: string) => path.replace(`/api/v1/${route}`, '/api/v1'),
+      rewrite: (path: string) =>
+        route === 'tasks'
+          ? path
+          : path.replace(`/api/v1/${route}`, '/api/v1'),
       changeOrigin: true,
       secure: false,
     },
