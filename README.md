@@ -94,6 +94,25 @@ não existir.
 | **Administrador** | `admin@appstart.local` | `admin` (ou `ChangeMe123456!`) | `ADMIN` | Gestão de usuários e visão global |
 | **Aluno / Usuário** | `user@appstart.local` | `aluno` (ou `ChangeMe123456!`) | `USER` | Autoatendimento e módulo de tarefas |
 
+O comando `pnpm db:seed` também provisiona, no Keycloak e no banco local, os
+perfis abaixo. Todos usam a senha `ClinDig@2026!`:
+
+| E-mail | Cargo de domínio |
+| :--- | :--- |
+| `nutes.gestor@clindig.local` | `NUTES_GESTOR` |
+| `nutes.analista.estoque@clindig.local` | `NUTES_ANALISTA_ESTOQUE` |
+| `nutes.analista.financas@clindig.local` | `NUTES_ANALISTA_FINANCAS` |
+| `nutes.analista.cadastro@clindig.local` | `NUTES_ANALISTA_CADASTRO` |
+| `clinica.gestor@clindig.local` | `CLINICA_GESTOR` |
+| `clinica.estagiario.adm@clindig.local` | `CLINICA_ESTAGIARIO_ADM` |
+| `clinica.gestor.modelo@clindig.local` | `CLINICA_GESTOR_MODELO` |
+| `clinica.operador.estoque@clindig.local` | `CLINICA_OPERADOR_ESTOQUE` |
+| `clinica.financeiro.estoque@clindig.local` | `CLINICA_FINANCEIRO_ESTOQUE` |
+| `clinica.profissional.saude@clindig.local` | `CLINICA_PROFISSIONAL_SAUDE` |
+| `clinica.aluno.saude@clindig.local` | `CLINICA_ALUNO_SAUDE` |
+| `clinica.medico@clindig.local` | `CLINICA_MEDICO` |
+| `clinica.medico.telesaude@clindig.local` | `CLINICA_MEDICO_TELESAUDE` |
+
 ---
 
 ## Arquitetura do Sistema
