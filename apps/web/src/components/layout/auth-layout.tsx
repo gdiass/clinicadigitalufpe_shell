@@ -97,6 +97,46 @@ export function AuthLayout() {
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
+  const [pendingConfirmations, setPendingConfirmations] = useState(0);
+  const [pendingTasks, setPendingTasks] = useState(0);
+  useEffect(() => {
+    const updateConfirmationCount = (event: Event) => {
+      const { count } =
+        (event as CustomEvent<{ count: number }>).detail;
+
+      setPendingConfirmations(count);
+    };
+    const updateTaskCount = (event: Event) => {
+      const { count } =
+        (event as CustomEvent<{ count: number }>).detail;
+
+      setPendingTasks(count);
+    };
+
+    window.addEventListener(
+      'mfe-schedules-confirmation-pending-count',
+      updateConfirmationCount,
+    );
+    window.addEventListener(
+      'mfe-tasks-pending-count',
+      updateTaskCount,
+    );
+
+    return () => {
+      window.removeEventListener(
+        'mfe-schedules-confirmation-pending-count',
+        updateConfirmationCount,
+      );
+      window.removeEventListener(
+        'mfe-tasks-pending-count',
+        updateTaskCount,
+      );
+    };
+  }, []);
+
+
+
+
   const userRoles = useMemo(
     () => {
       const normalizedRoles = new Set(
@@ -167,7 +207,7 @@ export function AuthLayout() {
                 label: 'Confirmações',
                 path: '/schedules/confirmations',
                 icon: null,
-                badge: '2',
+                badge: pendingConfirmations > 0 ? pendingConfirmations : null,
                 roles: ['RECEPCAO'],
               },
               {
@@ -316,7 +356,7 @@ export function AuthLayout() {
             label: 'Tarefas',
             path: '/tasks',
             icon: <ListTodo className="h-4 w-4 shrink-0" />,
-            badge: 'Ref',
+            badge: pendingTasks > 0 ? pendingTasks : null,
           },
           ...(isAdmin
             ? [
@@ -348,7 +388,7 @@ export function AuthLayout() {
         items: filterNavigationItems(group.items, userRoles),
       }));
     },
-    [isAdmin, userRoles]
+    [isAdmin, userRoles, pendingConfirmations, pendingTasks]
   );
 
   const getPageContext = (path: string) => {
