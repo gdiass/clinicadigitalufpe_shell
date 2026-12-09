@@ -306,7 +306,7 @@ describe('AuthLayout — acesso ao menu por cargos', () => {
 
     expect(screen.getByRole('link', { name: 'Início' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Meu Perfil' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Tarefas' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Tarefas/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Fluxo assistencial' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Estoque e insumos' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Produção e BPA' })).not.toBeInTheDocument();
