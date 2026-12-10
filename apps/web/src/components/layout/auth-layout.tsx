@@ -233,7 +233,6 @@ export function AuthLayout() {
             icon: <Archive className="h-4 w-4 shrink-0" />,
             badge: null,
             roles: [
-              'NUTES_GESTOR',
               'NUTES_ANALISTA_ESTOQUE',
               'CLINICA_GESTOR',
               'CLINICA_OPERADOR_ESTOQUE',

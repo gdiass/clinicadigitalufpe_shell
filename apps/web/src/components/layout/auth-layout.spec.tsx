@@ -316,6 +316,24 @@ describe('AuthLayout — acesso ao menu por cargos', () => {
     expect(screen.queryByRole('link', { name: 'Telessaúde' })).not.toBeInTheDocument();
   });
 
+  it('não mostra o estoque ao gestor do NUTES, que o módulo de estoque não atende', () => {
+    mockAuth.user = {
+      id: 'usr-6',
+      name: 'Gestor NUTES',
+      email: 'nutes.gestor@example.com',
+      role: 'USER',
+      roles: [],
+      realmRoles: ['user', 'NUTES_GESTOR'],
+      permissions: [],
+    };
+    mockAuth.isAdmin = false;
+
+    renderizar();
+
+    expect(screen.queryByRole('link', { name: 'Estoque e insumos' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Gestão e indicadores' })).toBeInTheDocument();
+  });
+
   it('considera perfis derivados pelo Shell e normaliza o valor recebido', () => {
     mockAuth.user = {
       id: 'usr-6',
