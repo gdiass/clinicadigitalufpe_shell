@@ -12,6 +12,7 @@ import { DashboardPage } from './pages/dashboard-page';
 import { LoginPage } from './pages/login-page';
 import { ProfilePage } from './pages/profile-page';
 import { RegistrationPage } from './pages/registration-page';
+import { StatusPage } from './pages/status-page';
 import { UsersPage } from './pages/users-page';
 import { SchedulesMfe } from './components/mfe/schedules-mfe';
 import { SuppliesMfe } from './components/mfe/supplies-mfe';
@@ -55,6 +56,7 @@ export function App() {
               {/* Public Login Route */}
               <Route path="/login" element={<LoginPage />} />
               <Route path="/cadastro" element={<RegistrationPage />} />
+              <Route path="/status" element={<StatusPage />} />
 
               {/* Protected App Routes */}
               <Route

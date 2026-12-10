@@ -42,3 +42,27 @@ model Session {
   @@map("sessions")
 }
 
+model StatusDaily {
+  componentId String
+  part        String
+  day         DateTime @db.Date
+  okCount     Int      @default(0)
+  totalCount  Int      @default(0)
+
+  @@id([componentId, part, day])
+  @@index([day])
+  @@map("status_daily")
+}
+
+model StatusIncident {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  componentId String
+  part        String
+  startedAt   DateTime
+  endedAt     DateTime?
+
+  @@index([endedAt])
+  @@index([startedAt])
+  @@map("status_incidents")
+}
+

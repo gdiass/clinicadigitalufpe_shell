@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo, ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Activity,
   Archive,
   ChartNoAxesCombined,
   ChevronDown,
@@ -377,6 +378,12 @@ export function AuthLayout() {
             label: 'Meu Perfil',
             path: '/profile',
             icon: <User className="h-4 w-4 shrink-0" />,
+            badge: null,
+          },
+          {
+            label: 'Status do sistema',
+            path: '/status',
+            icon: <Activity className="h-4 w-4 shrink-0" />,
             badge: null,
           },
         ],
