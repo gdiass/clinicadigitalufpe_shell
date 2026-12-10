@@ -78,6 +78,28 @@ describe('AuthLayout', () => {
     expect(screen.getAllByText('Central de Segurança').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Encerrar Sessão (Sair)')).toBeInTheDocument();
   });
+
+  it('assina o rodapé com o logo do CIn seguido de LEI • CIn/UFPE', () => {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider>
+          <MemoryRouter>
+            <AuthLayout />
+          </MemoryRouter>
+        </ThemeProvider>
+      </QueryClientProvider>,
+    );
+
+    const signature = screen.getByText('LEI • CIn/UFPE');
+    expect(signature.previousElementSibling?.querySelector('img')).toHaveAttribute(
+      'alt',
+      'Centro de Informática da UFPE',
+    );
+  });
 });
 
 describe('AuthLayout — grupo Prontuário no menu', () => {
