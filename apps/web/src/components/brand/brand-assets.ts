@@ -18,6 +18,8 @@ export type BrandAssetVariant =
   | 'compact'
   | 'reduced'
   | 'institutional-lockup'
+  | 'footer-clinica'
+  | 'footer-cin'
   | 'favicon';
 
 export interface BrandAssetDefinition {
@@ -33,6 +35,8 @@ export interface BrandAssetDefinition {
   alt: string;
   /** Origem do arquivo oficial. `undefined` enquanto não fornecido. */
   src?: string;
+  /** Versão para o tema escuro. Sem ela, `src` vale nos dois temas. */
+  darkSrc?: string;
 }
 
 export const BRAND_ASSETS: Readonly<Record<BrandAssetVariant, BrandAssetDefinition>> = {
@@ -42,7 +46,7 @@ export const BRAND_ASSETS: Readonly<Record<BrandAssetVariant, BrandAssetDefiniti
     protection: 8,
     assetName: 'Logotipo completo',
     alt: 'Clínica Digital UFPE',
-    src: undefined,
+    src: '/logo-clinica-digital-completo-dark.png',
   },
   login: {
     width: 240,
@@ -50,7 +54,8 @@ export const BRAND_ASSETS: Readonly<Record<BrandAssetVariant, BrandAssetDefiniti
     protection: 12,
     assetName: 'Logotipo completo',
     alt: 'Clínica Digital UFPE',
-    src: undefined,
+    src: '/logo-clinica-digital-completo.png',
+    darkSrc: '/logo-clinica-digital-completo-dark.png',
   },
   compact: {
     width: 32,
@@ -58,7 +63,7 @@ export const BRAND_ASSETS: Readonly<Record<BrandAssetVariant, BrandAssetDefiniti
     protection: 4,
     assetName: 'Ícone-cruz',
     alt: 'Clínica Digital UFPE',
-    src: undefined,
+    src: '/logo-clinica-icone.png',
   },
   reduced: {
     width: 120,
@@ -66,15 +71,34 @@ export const BRAND_ASSETS: Readonly<Record<BrandAssetVariant, BrandAssetDefiniti
     protection: 6,
     assetName: 'Logotipo reduzido',
     alt: 'Clínica Digital UFPE',
-    src: undefined,
+    src: '/logo-clinica-digital-completo.png',
+    darkSrc: '/logo-clinica-digital-completo-dark.png',
   },
   'institutional-lockup': {
-    width: 220,
+    width: 156,
     height: 48,
     protection: 8,
     assetName: 'Assinatura NUTES/UFPE',
     alt: 'NUTES e Universidade Federal de Pernambuco',
-    src: undefined,
+    src: '/logo_nutes.webp',
+  },
+  'footer-clinica': {
+    width: 128,
+    height: 48,
+    protection: 4,
+    assetName: 'Logotipo completo',
+    alt: 'Clínica Digital UFPE',
+    src: '/logo-clinica-digital-completo.png',
+    darkSrc: '/logo-clinica-digital-completo-dark.png',
+  },
+  'footer-cin': {
+    width: 140,
+    height: 48,
+    protection: 4,
+    assetName: 'Assinatura CIn/UFPE',
+    alt: 'Centro de Informática da UFPE',
+    src: '/logo-cin.png',
+    darkSrc: '/logo-cin-dark.png',
   },
   favicon: {
     width: 32,
