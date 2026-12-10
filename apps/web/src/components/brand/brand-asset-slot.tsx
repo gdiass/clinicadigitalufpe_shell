@@ -26,6 +26,7 @@ export interface BrandAssetSlotProps {
 export function BrandAssetSlot({ variant, alt, src, className }: BrandAssetSlotProps) {
   const definition = BRAND_ASSETS[variant];
   const source = src ?? definition.src;
+  const darkSource = src ? undefined : definition.darkSrc;
   const altText = alt ?? definition.alt;
   const { width, height, protection } = definition;
   const isPlaceholder = !source;
@@ -64,14 +65,26 @@ export function BrandAssetSlot({ variant, alt, src, className }: BrandAssetSlotP
             )}
           </span>
         ) : (
-          <img
-            src={source}
-            alt={altText}
-            width={width}
-            height={height}
-            draggable={false}
-            className="block h-full w-full object-contain"
-          />
+          <>
+            <img
+              src={source}
+              alt={altText}
+              width={width}
+              height={height}
+              draggable={false}
+              className={clsx('block h-full w-full object-contain', darkSource && 'dark:hidden')}
+            />
+            {darkSource ? (
+              <img
+                src={darkSource}
+                alt={altText}
+                width={width}
+                height={height}
+                draggable={false}
+                className="hidden h-full w-full object-contain dark:block"
+              />
+            ) : null}
+          </>
         )}
       </span>
     </span>
