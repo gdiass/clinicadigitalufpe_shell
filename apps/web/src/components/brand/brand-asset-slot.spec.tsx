@@ -8,7 +8,9 @@ const EXPECTED_DIMENSIONS: Record<BrandAssetVariant, [number, number]> = {
   login: [240, 84],
   compact: [32, 32],
   reduced: [120, 42],
-  'institutional-lockup': [220, 48],
+  'institutional-lockup': [156, 48],
+  'footer-clinica': [128, 48],
+  'footer-cin': [140, 48],
   favicon: [32, 32],
 };
 
@@ -21,10 +23,21 @@ describe('BRAND_ASSETS registry', () => {
     expect(BRAND_ASSETS[variant].height).toBe(height);
   });
 
-  it('starts without official sources configured', () => {
-    for (const variant of variants) {
-      expect(BRAND_ASSETS[variant].src).toBeUndefined();
+  it('configures official sources for every variant except the favicon', () => {
+    for (const variant of variants.filter((name) => name !== 'favicon')) {
+      expect(BRAND_ASSETS[variant].src).toBeDefined();
     }
+    expect(BRAND_ASSETS.favicon.src).toBeUndefined();
+  });
+
+  it('renders both theme images when a dark source exists', () => {
+    const { container } = render(<BrandAssetSlot variant="footer-cin" />);
+    const images = container.querySelectorAll('img');
+
+    expect(images).toHaveLength(2);
+    expect(images[0]).toHaveClass('dark:hidden');
+    expect(images[1]).toHaveClass('hidden', 'dark:block');
+    expect(images[1]).toHaveAttribute('src', BRAND_ASSETS['footer-cin'].darkSrc);
   });
 });
 
@@ -52,28 +65,17 @@ describe('BrandAssetSlot', () => {
   });
 
   it('renders an identified placeholder when no source is configured', () => {
-    const { container } = render(<BrandAssetSlot variant="header" />);
+    const { container } = render(<BrandAssetSlot variant="favicon" />);
 
     const placeholder = screen.getByRole('img', { name: 'Clínica Digital UFPE (marca provisória)' });
-    expect(placeholder).toBeInTheDocument();
-    expect(placeholder).toHaveTextContent('Logotipo completo');
-    expect(placeholder).toHaveTextContent('160 × 56 px');
+    expect(placeholder).toHaveAttribute('title', expect.stringContaining('32 × 32 px'));
     expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('[data-brand-slot]')).toHaveAttribute('data-state', 'placeholder');
   });
 
-  it('keeps compact placeholders identified through their accessible name', () => {
-    render(<BrandAssetSlot variant="compact" />);
-
-    const placeholder = screen.getByRole('img', { name: /marca provisória/ });
-    expect(placeholder).toHaveAttribute('title', expect.stringContaining('32 × 32 px'));
-  });
-
   it('uses a context specific alternative text when provided', () => {
-    render(<BrandAssetSlot variant="institutional-lockup" alt="Assinatura NUTES UFPE" />);
-    expect(
-      screen.getByRole('img', { name: 'Assinatura NUTES UFPE (marca provisória)' }),
-    ).toBeInTheDocument();
+    render(<BrandAssetSlot variant="favicon" alt="Ícone do site" />);
+    expect(screen.getByRole('img', { name: 'Ícone do site (marca provisória)' })).toBeInTheDocument();
   });
 
   it('renders a configured image contained within the slot without distortion', () => {
@@ -88,12 +90,12 @@ describe('BrandAssetSlot', () => {
   });
 
   it('preserves the reserved area when switching from placeholder to image', () => {
-    const { rerender } = render(<BrandAssetSlot variant="reduced" />);
-    const before = screen.getByTestId('brand-slot-content-reduced');
+    const { rerender } = render(<BrandAssetSlot variant="favicon" />);
+    const before = screen.getByTestId('brand-slot-content-favicon');
     const beforeStyle = { width: before.style.width, height: before.style.height };
 
-    rerender(<BrandAssetSlot variant="reduced" src="/brand/wide-logo.png" />);
-    const after = screen.getByTestId('brand-slot-content-reduced');
+    rerender(<BrandAssetSlot variant="favicon" src="/brand/wide-logo.png" />);
+    const after = screen.getByTestId('brand-slot-content-favicon');
 
     expect({ width: after.style.width, height: after.style.height }).toEqual(beforeStyle);
     expect(after.querySelector('img')).toHaveClass('object-contain');
