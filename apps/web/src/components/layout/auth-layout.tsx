@@ -797,7 +797,10 @@ export function AuthLayout() {
           <div className="container mx-auto flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-body">
               <BrandAssetSlot variant="footer-clinica" />
-              <BrandAssetSlot variant="footer-cin" />
+              <div className="flex items-center gap-3">
+                <BrandAssetSlot variant="footer-cin" />
+                <span className="text-xl font-medium whitespace-nowrap">LEI • CIn/UFPE</span>
+              </div>
               <BrandAssetSlot variant="institutional-lockup" />
             </div>
             <span className="flex items-center gap-1">
