@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -218,6 +218,12 @@ export function LoginPage() {
             </ul>
           </CardFooter>
         </Card>
+
+        <p className="mt-4 text-center text-xs text-muted">
+          <Link to="/status" className="hover:text-brand-text underline-offset-2 hover:underline">
+            Status do sistema
+          </Link>
+        </p>
       </div>
     </div>
   );

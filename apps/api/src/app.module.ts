@@ -8,10 +8,11 @@ import { HttpLoggingInterceptor } from './common/observability/logging.intercept
 import { RequestIdMiddleware } from './common/observability/request-id.middleware';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './prisma/prisma.module';
+import { StatusModule } from './status/status.module';
 import { UserModule } from './users/user.module';
 
 @Module({
-  imports: [PrismaModule, AuthModule, AccessControlModule, UserModule],
+  imports: [PrismaModule, AuthModule, AccessControlModule, UserModule, StatusModule],
   controllers: [HealthController],
   providers: [
     ErrorMonitoringService,

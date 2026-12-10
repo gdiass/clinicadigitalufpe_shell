@@ -778,6 +778,28 @@
           "users"
         ]
       }
+    },
+    "/api/v1/status": {
+      "get": {
+        "operationId": "StatusController_getStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Status público do portal e dos módulos (últimos 90 dias)",
+        "tags": [
+          "status"
+        ]
+      }
     }
   },
   "info": {
@@ -1118,6 +1140,186 @@
         },
         "required": [
           "isActive"
+        ]
+      },
+      "StatusPartDto": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "enum": [
+              "frontend",
+              "backend",
+              "database",
+              "service"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "unknown"
+            ]
+          },
+          "latencyMs": {
+            "type": "number",
+            "nullable": true,
+            "example": 12
+          }
+        },
+        "required": [
+          "part",
+          "status",
+          "latencyMs"
+        ]
+      },
+      "StatusDayDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-09-12"
+          },
+          "uptime": {
+            "type": "number",
+            "nullable": true,
+            "example": 100
+          },
+          "downMinutes": {
+            "type": "number",
+            "example": 0
+          }
+        },
+        "required": [
+          "date",
+          "uptime",
+          "downMinutes"
+        ]
+      },
+      "StatusComponentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "supplies"
+          },
+          "name": {
+            "type": "string",
+            "example": "Estoque e insumos"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "operational",
+              "degraded",
+              "down",
+              "unknown"
+            ]
+          },
+          "uptime": {
+            "type": "number",
+            "nullable": true,
+            "example": 99.98
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusPartDto"
+            }
+          },
+          "days": {
+            "description": "90 dias, do mais antigo para hoje.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusDayDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "uptime",
+          "parts",
+          "days"
+        ]
+      },
+      "StatusIncidentDto": {
+        "type": "object",
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "example": "supplies"
+          },
+          "componentName": {
+            "type": "string",
+            "example": "Estoque e insumos"
+          },
+          "part": {
+            "type": "string",
+            "example": "backend"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "durationMinutes": {
+            "type": "number",
+            "example": 38
+          }
+        },
+        "required": [
+          "componentId",
+          "componentName",
+          "part",
+          "startedAt",
+          "endedAt",
+          "durationMinutes"
+        ]
+      },
+      "StatusResponseDto": {
+        "type": "object",
+        "properties": {
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Nulo antes da primeira checagem."
+          },
+          "overall": {
+            "type": "string",
+            "enum": [
+              "operational",
+              "degraded",
+              "down",
+              "unknown"
+            ]
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusComponentDto"
+            }
+          },
+          "incidents": {
+            "description": "20 mais recentes, abertos primeiro.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusIncidentDto"
+            }
+          }
+        },
+        "required": [
+          "checkedAt",
+          "overall",
+          "components",
+          "incidents"
         ]
       }
     }
